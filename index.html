@@ -59,6 +59,21 @@ input{background:#0a0820;color:var(--ink);border:1px solid rgba(255,255,255,.2);
 .gate h2{font:26px 'Mochiy Pop P One';margin:0 0 6px}
 .gate p{color:var(--mute);font-size:14px;margin:0 0 16px}
 .foot{text-align:center;color:var(--dim);font:500 12.5px Outfit;margin-top:50px}
+
+.dr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.dr label{display:flex;flex-direction:column;gap:6px;font:700 10.5px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.dr select,.dr textarea{background:#0a0820;color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:11px 13px;font:15px Outfit;width:100%}
+.ck{flex-direction:row!important;align-items:center;gap:10px!important;text-transform:none!important;letter-spacing:0!important;font:600 14px Outfit!important;color:var(--mute)!important}.ck input{width:auto}
+.btn.gold{background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink));font-size:17px;padding:15px 30px}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.reel{margin:18px auto 0;max-width:640px;text-align:center;border-radius:22px;padding:26px 16px;border:1.5px solid rgba(255,212,71,.5);background:radial-gradient(400px 160px at 50% 0,rgba(255,212,71,.18),transparent),var(--pan);display:none}
+.reel .nm{font:clamp(26px,5vw,46px)/1.1 'Mochiy Pop P One',Outfit;color:var(--gold);text-shadow:0 0 26px rgba(255,212,71,.5);min-height:1.2em;word-break:break-word}
+.reel .meta{color:var(--mute);font-size:14px;margin-top:10px;line-height:1.6}
+.reel .proof{font:500 10.5px 'JetBrains Mono';color:var(--dim);word-break:break-all;margin-top:12px;text-align:left}
+.pool{max-height:260px;overflow:auto;margin-top:12px}
+.st-v{color:var(--mint)}.st-x{color:#ff9aa8;text-decoration:line-through}
+.wf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
 @media(max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.t{padding:22px 8px 12px}.t .l{font-size:14px}.t .s{font-size:9px;letter-spacing:.06em}.cls{grid-template-columns:1fr}}
 </style></head><body><div class="w">
 <div class="hero"><div><span class="chip"><i></i><span id="chip">LIVE</span></span><h1>Entries<br>Dashboard</h1><p class="lead">Who's entered, from which offer, updated live.</p>
@@ -66,7 +81,7 @@ input{background:#0a0820;color:var(--ink);border:1px solid rgba(255,255,255,.2);
 
 <div class="nav" id="tabs"></div>
 <div id="body"></div>
-<div class="foot">Source: HoloHunterz Entries Tracker (Google Sheet via Apps Script) · auto-refreshes every 20s</div>
+<div class="foot">Source: HoloHunterz Entries Tracker (Google Sheet via Apps Script) · entry counts refresh every 20s · winners picked server-side and logged to the Winners Log tab</div>
 </div>
 
 <div class="gate" id="gate"><div class="box g">
@@ -139,35 +154,47 @@ function renderNav(){
   var tabs = [['all','All offers']].concat(TABS.mechanics.map(function(m){ return [m.tab, m.label] }));
   $('tabs').innerHTML = tabs.map(function(t){ return '<button data-v="'+esc(t[0])+'" class="'+(VIEW===t[0]?'on':'')+'">'+esc(t[1])+'</button>' }).join('');
   [].forEach.call($('tabs').querySelectorAll('button'), function(b){
-    b.onclick = function(){ VIEW = b.getAttribute('data-v'); load() };
+    b.onclick = function(){ VIEW = b.getAttribute('data-v'); load(); window.scrollTo(0,0) };
   });
 }
 
+var BUILT = null;
 function renderAll(j){
-  var h = TILE('#38e8ff', j.grandTotalEntries||0, 'Total entries', 'All offers combined')
+  var tiles = TILE('#38e8ff', j.grandTotalEntries||0, 'Total entries', 'All offers combined')
         + TILE('#ffd447', money(j.grandTotalRevenue), 'Revenue', 'All offers combined')
         + TILE('#5dffc4', j.mechanics.reduce(function(a,m){return a+m.entrants},0), 'Entrants', 'Summed per offer');
-  var body = '<div class="tiles">'+h+'</div>'
-    + '<div class="sec">' + SH(1,'Every mechanic','Entries by offer','Tap a card to see who entered and their order details.') + '</div>'
-    + '<div class="cls">' + j.mechanics.map(function(m,i){
+  var cards = j.mechanics.map(function(m,i){
         return '<div class="oc" style="--a:'+ACC[i%ACC.length]+'" data-v="'+esc(m.tab)+'"><span class="kick">'+esc(m.label)+'</span><h3>'+esc(m.label)+'</h3>'
           + '<div class="row3"><div><b>'+(m.totalEntries||0)+'</b><span>Entries</span></div><div><b>'+money(m.totalRevenue)+'</b><span>Revenue</span></div><div><b>'+(m.entrants||0)+'</b><span>Entrants</span></div></div></div>';
-      }).join('') + '</div>';
-  $('body').innerHTML = body;
-  [].forEach.call($('body').querySelectorAll('.oc'), function(c){
-    c.onclick = function(){ VIEW = c.getAttribute('data-v'); load() };
+      }).join('');
+  if(BUILT !== 'all'){
+    BUILT = 'all';
+    $('body').innerHTML = '<div class="tiles" id="tiles"></div>'
+      + '<div class="sec">' + SH(1,'Every mechanic','Entries by offer','Tap a card to see who entered and to draw that offer\'s winner.') + '<div class="cls" id="cards"></div></div>'
+      + '<div class="sec" id="hist"></div>';
+    renderHistory('');
+  }
+  $('tiles').innerHTML = tiles; $('cards').innerHTML = cards;
+  [].forEach.call($('cards').querySelectorAll('.oc'), function(c){
+    c.onclick = function(){ VIEW = c.getAttribute('data-v'); load(); window.scrollTo(0,0) };
   });
 }
 
 function renderOne(tab){
   var m = TABS.mechanics.filter(function(x){ return x.tab===tab })[0];
   if(!m){ VIEW='all'; renderAll(TABS); return; }
-  $('body').innerHTML = '<div class="tiles">'
-    + TILE('#38e8ff', m.totalEntries||0, 'Entries', m.label)
+  if(BUILT !== tab){
+    BUILT = tab;
+    $('body').innerHTML = '<div class="tiles" id="tiles"></div>'
+      + '<div class="sec">' + SH(2,'Order-level detail','Entry list', 'Newest first, up to 500 rows.') + '<div class="g tw" id="elist"><div class="empty"><b>Loading…</b></div></div></div>'
+      + '<div class="sec" id="drawsec"></div><div class="sec" id="hist"></div>';
+    buildDraw(m); renderHistory(tab);
+  }
+  $('tiles').innerHTML = TILE('#38e8ff', m.totalEntries||0, 'Entries', m.label)
     + TILE('#ffd447', money(m.totalRevenue), 'Revenue', m.label)
-    + TILE('#5dffc4', m.entrants||0, 'Entrants', m.label)
-    + '</div><div class="sec">' + SH(2,'Order-level detail','Entry list', 'Newest first, up to 500 rows.') + '<div class="g tw" id="elist"><div class="empty"><b>Loading…</b></div></div></div>';
+    + TILE('#5dffc4', m.entrants||0, 'Entrants', m.label);
   api({ action: 'entries', mechanic: tab }).then(function(j){
+    if(!$('elist')) return;
     if(!j || !j.ok){ $('elist').innerHTML = '<div class="empty"><b>Could not load</b></div>'; return; }
     if(!j.rows.length){ $('elist').innerHTML = '<div class="empty"><b>No entries yet</b><span>They will appear the moment an order comes in.</span></div>'; return; }
     var rows = j.rows.map(function(r){
@@ -180,6 +207,110 @@ function renderOne(tab){
         + '<td>'+esc(r.entries)+'</td></tr>';
     }).join('');
     $('elist').innerHTML = '<table class="tbl"><tr><th style="text-align:left">Customer</th><th>Date</th><th>Order #</th><th>Product</th><th>Qty</th><th>Revenue</th><th>Entries</th></tr>'+rows+'</table>';
+  });
+}
+
+/* ---------- Winner draw (the pick happens on Google's server; this page only asks for it and shows it) ---------- */
+function rndHex(n){ var a=new Uint8Array(n); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('') }
+function newDrawId(){ return 'D'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+rndHex(6) }
+function localInput(d){ if(!d) return ''; var x=new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,16) }
+var DRAW = { id: null };
+
+function buildDraw(m){
+  DRAW = { id: newDrawId(), tab: m.tab };
+  $('drawsec').innerHTML = SH(3,'Pick the winner','Draw a winner: '+m.label, 'Each entry is one ticket. The pick is made on Google\'s server with a secure random seed and logged permanently.')
+   + '<div class="g"><div class="dr">'
+   + '<label>Prize<input id="dPrize" placeholder="e.g. Prismatic Evolutions ETB" maxlength="200"></label>'
+   + '<label>Prize value (USD)<input id="dValue" type="number" min="0" step="0.01" placeholder="0.00"></label>'
+   + '<label>Round / draw name<input id="dRound" placeholder="e.g. Dec 16 stream – Round 1" maxlength="120"></label>'
+   + '<label>Drawn by<input id="dBy" placeholder="Holo" maxlength="60"></label>'
+   + '<label>Entries from<input id="dFrom" type="datetime-local"></label>'
+   + '<label>Entries up to<input id="dTo" type="datetime-local"></label>'
+   + '<label>Odds<select id="dMode"><option value="weighted">More entries = more chances</option><option value="equal">One chance per person</option></select></label>'
+   + '<label>Notes<input id="dNotes" placeholder="Optional" maxlength="500"></label>'
+   + '</div><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">'
+   + '<label class="ck"><input type="checkbox" id="dEx" checked> Skip people who already won in this same round (for multi-prize rounds)</label>'
+   + '<span style="color:var(--dim);font-size:13px">Blank "Entries from" = everything since this offer\'s last draw. Blank "up to" = right now.</span></div>'
+   + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" id="dPool">Preview the pool</button><button class="btn gold" id="dGo">🎲 Draw winner</button></div>'
+   + '<div id="dPoolOut"></div><p id="dErr" style="color:#ff9aa8;min-height:18px;margin:10px 0 0"></p>'
+   + '<div class="reel" id="dReel"><div class="mono" style="color:var(--dim);font-size:11px">Winner</div><div class="nm" id="dName">…</div><div class="meta" id="dMeta"></div><div class="proof" id="dProof"></div>'
+   + '<div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="dNext">Set up next draw</button><button class="btn ghost" id="dVoid">Void this draw</button></div></div></div>';
+  $('dBy').value = localStorage.getItem('hh_draw_by') || '';
+  function refFrom(){ api({ action:'pool', mechanic:m.tab, round:$('dRound').value.trim() }).then(function(j){ if(j&&j.ok) $('dFrom').value = j.from?localInput(j.from):'' }) }
+  refFrom(); $('dRound').addEventListener('change', refFrom);
+  $('dPool').onclick = function(){ showPool(m) };
+  $('dGo').onclick = function(){ doDraw(m) };
+  $('dNext').onclick = function(){ $('dReel').style.display='none'; DRAW.id = newDrawId(); $('dGo').disabled=false; $('dPrize').value=''; $('dValue').value=''; showPool(m) };
+  $('dVoid').onclick = function(){ voidIt(m) };
+}
+
+function drawParams(m){
+  var p = { mechanic:m.tab, mode:$('dMode').value, round:$('dRound').value.trim(), excludeRoundWinners:$('dEx').checked?'1':'0' };
+  if($('dFrom').value) p.from = new Date($('dFrom').value).toISOString();
+  if($('dTo').value) p.to = new Date($('dTo').value).toISOString();
+  return p;
+}
+
+function showPool(m){
+  $('dErr').textContent=''; $('dPoolOut').innerHTML='<div class="empty"><b>Loading pool…</b></div>';
+  api(Object.assign({ action:'pool' }, drawParams(m))).then(function(j){
+    if(!j||!j.ok){ $('dPoolOut').innerHTML=''; $('dErr').textContent='Could not load the pool ('+esc(j&&j.error)+').'; return; }
+    if(!j.people.length){ $('dPoolOut').innerHTML='<div class="empty"><b>Nobody in this pool</b><span>No entries in that time window.</span></div>'; return; }
+    $('dPoolOut').innerHTML = '<p style="color:var(--mute);margin:16px 0 0">'+j.entrants+' people · '+j.totalTickets+' tickets · window '+(j.from?new Date(j.from).toLocaleString():'all time')+' → '+new Date(j.to).toLocaleString()+'</p>'
+      + '<div class="pool tw"><table class="tbl"><tr><th style="text-align:left">Customer</th><th>Entries</th><th>Tickets</th><th>Chance</th></tr>'
+      + j.people.map(function(x){ return '<tr><td>'+esc(x.name||'(guest)')+'<small>'+esc(x.email||'')+'</small></td><td>'+x.entries+'</td><td>'+x.tickets+'</td><td>'+x.chance+'%</td></tr>' }).join('') + '</table></div>';
+  });
+}
+
+function doDraw(m){
+  var prize=$('dPrize').value.trim(), value=$('dValue').value;
+  if(!prize){ $('dErr').textContent='Enter the prize first.'; return; }
+  if(value===''||Number(value)<0){ $('dErr').textContent='Enter the prize value (0 is fine).'; return; }
+  if(!confirm('Draw the '+m.label+' winner for "'+prize+'" ($'+Number(value).toFixed(2)+')?\n\nThis is final and is logged permanently.')) return;
+  localStorage.setItem('hh_draw_by', $('dBy').value.trim());
+  $('dGo').disabled=true; $('dErr').textContent='';
+  var p = Object.assign({ action:'draw', drawId:DRAW.id, prize:prize, value:value, currency:'USD', by:$('dBy').value.trim(), notes:$('dNotes').value.trim(), clientSeed:rndHex(32) }, drawParams(m));
+  $('dReel').style.display='block'; $('dName').textContent='Drawing…'; $('dMeta').textContent=''; $('dProof').textContent='';
+  api(p).then(function(j){
+    if(!j||!j.ok){ $('dReel').style.display='none'; $('dGo').disabled=false; $('dErr').textContent = j&&j.error==='empty_pool' ? 'Nobody is in this pool, so there is no one to draw.' : 'The draw did not run ('+esc(j&&j.error)+'). Nothing was logged.'; return; }
+    var d=j.draw, names=(j.reel&&j.reel.length?j.reel:[d['Winner Name']]), t0=Date.now(), dur=j.repeat?0:4200;
+    (function spin(){ var e=Date.now()-t0; if(e<dur){ $('dName').textContent=names[Math.floor(Math.random()*names.length)]; setTimeout(spin, 50+e/18); return; }
+      $('dName').textContent = '🏆 '+(d['Winner Name']||'(guest)');
+      $('dMeta').innerHTML = esc(d['Winner Email'])+'<br>Wins <b>'+esc(d['Prize'])+'</b> · '+money(d['Prize Value'])+'<br>'+esc(d['Winner Entries'])+' of '+esc(d['Total Entries In Pool'])+' entries · '+esc(d['Win Chance %'])+'% chance · ticket #'+esc(d['Winning Ticket #'])+(j.repeat?'<br><i>(already drawn – showing the logged result)</i>':'');
+      $('dProof').textContent = 'Draw ID '+d['Draw ID']+' · '+new Date(d['Drawn At']).toLocaleString()+'\nPool hash '+d['Pool Hash (SHA-256)']+'\nServer seed '+d['Server Seed']+'\nClient seed '+d['Client Seed'];
+      DRAW.last = d['Draw ID']; renderHistory(m.tab);
+    })();
+  }).catch(function(){ $('dGo').disabled=false; $('dErr').textContent='Connection failed. Press Draw again: it reuses the same Draw ID, so it can never pick twice.'; });
+}
+
+function voidIt(m){
+  if(!DRAW.last) return;
+  var why = prompt('Why void this draw? (e.g. winner did not respond). It stays in the log marked Void.');
+  if(!why) return;
+  api({ action:'void', drawId:DRAW.last, reason:why }).then(function(j){
+    if(j&&j.ok){ $('dMeta').innerHTML += '<br><b style="color:#ff9aa8">VOIDED</b>'; renderHistory(m.tab) } else alert('Could not void ('+(j&&j.error)+')');
+  });
+}
+
+/* ---------- Winners history + totals by week / month / year ---------- */
+var HPER='all';
+function renderHistory(tab){
+  var el=$('hist'); if(!el) return;
+  api(tab?{action:'winners',mechanic:tab}:{action:'winners'}).then(function(j){
+    if(!$('hist')) return;
+    var rows=(j&&j.ok)?j.rows:[], now=new Date();
+    function inP(d){ d=new Date(d); if(HPER==='week'){ var w=new Date(now); w.setHours(0,0,0,0); w.setDate(w.getDate()-((w.getDay()+6)%7)); return d>=w }
+      if(HPER==='month') return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
+      if(HPER==='year') return d.getFullYear()===now.getFullYear(); return true }
+    var f=rows.filter(function(r){return inP(r['Drawn At'])}), v=f.filter(function(r){return r['Status']==='Valid'});
+    var total=v.reduce(function(a,r){return a+(Number(r['Prize Value'])||0)},0);
+    el.innerHTML = SH(4,'Records','Winners log', tab?'Every draw for this offer, newest first.':'Every draw across all offers, newest first.')
+      + '<div class="wf">'+[['week','This week'],['month','This month'],['year','This year'],['all','All time']].map(function(x){return '<button class="btn '+(HPER===x[0]?'':'ghost')+'" data-p="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
+      + '<div class="tiles">'+TILE('#ffd447',v.length,'Prizes given','Valid draws')+TILE('#ff5fd0',money(total),'Prize value','Valid draws')+TILE('#5dffc4',new Set(v.map(function(r){return r['Winner Email']||r['Winner Name']})).size,'Different winners','Valid draws')+'</div>'
+      + '<div class="g tw">'+(f.length?'<table class="tbl"><tr><th style="text-align:left">Winner</th><th>When</th><th>Offer</th><th>Round</th><th>Prize</th><th>Value</th><th>Odds</th><th>Status</th></tr>'
+        + f.map(function(r){ return '<tr><td>'+esc(r['Winner Name'])+'<small>'+esc(r['Winner Email'])+'</small></td><td>'+esc(new Date(r['Drawn At']).toLocaleString())+'<small>'+esc(r['Draw ID'])+'</small></td><td>'+esc(r['Offer'])+'</td><td>'+esc(r['Round / Draw Name'])+'</td><td>'+esc(r['Prize'])+'</td><td>'+money(r['Prize Value'])+'</td><td>'+esc(r['Winner Entries'])+'/'+esc(r['Total Entries In Pool'])+'<small>'+esc(r['Win Chance %'])+'%</small></td><td class="'+(r['Status']==='Valid'?'st-v':'st-x')+'">'+esc(r['Status'])+'</td></tr>' }).join('')+'</table>'
+        : '<div class="empty"><b>No draws yet</b><span>Winners appear here the moment they are drawn.</span></div>')+'</div>';
+    [].forEach.call(el.querySelectorAll('.wf button'),function(b){ b.onclick=function(){ HPER=b.getAttribute('data-p'); renderHistory(tab) } });
   });
 }
 
