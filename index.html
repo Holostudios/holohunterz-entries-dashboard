@@ -216,101 +216,49 @@ function newDrawId(){ return 'D'+new Date().toISOString().slice(0,10).replace(/-
 function localInput(d){ if(!d) return ''; var x=new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,16) }
 var DRAW = { id: null };
 
+function todayKey(){ var d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10) }
 function buildDraw(m){
   DRAW = { id: newDrawId(), tab: m.tab };
-  $('drawsec').innerHTML = SH(3,'Pick the winner','Draw a winner: '+m.label, 'Each entry is one ticket. The pick is made on Google\'s server with a secure random seed and logged permanently.')
-   + '<div class="g"><div class="dr">'
+  $('drawsec').innerHTML = SH(3,'Pick the winner','Draw a winner: '+m.label, new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}))
+   + '<div class="g"><div class="dr" style="grid-template-columns:2fr 1fr">'
    + '<label>Prize<input id="dPrize" placeholder="e.g. Prismatic Evolutions ETB" maxlength="200"></label>'
    + '<label>Prize value (USD)<input id="dValue" type="number" min="0" step="0.01" placeholder="0.00"></label>'
-   + '<label>Round / draw name<input id="dRound" placeholder="e.g. Dec 16 stream – Round 1" maxlength="120"></label>'
-   + '<label>Drawn by<input id="dBy" placeholder="Holo" maxlength="60"></label>'
-   + '<label>Entries from<input id="dFrom" type="datetime-local"></label>'
-   + '<label>Entries up to<input id="dTo" type="datetime-local"></label>'
-   + '<label>Odds<select id="dMode"><option value="weighted">More entries = more chances</option><option value="equal">One chance per person</option></select></label>'
-   + '<label>Notes<input id="dNotes" placeholder="Optional" maxlength="500"></label>'
-   + '</div><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">'
-   + '<label class="ck"><input type="checkbox" id="dEx" checked> Skip people who already won in this same round (for multi-prize rounds)</label>'
-   + '<span style="color:var(--dim);font-size:13px">Blank "Entries from" = everything since this offer\'s last draw. Blank "up to" = right now.</span></div>'
-   + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" id="dPool">Preview the pool</button><button class="btn gold" id="dGo">🎲 Draw winner</button></div>'
-   + '<div id="dPoolOut"></div><p id="dErr" style="color:#ff9aa8;min-height:18px;margin:10px 0 0"></p>'
-   + '<div class="reel" id="dReel"><div class="mono" style="color:var(--dim);font-size:11px">Winner</div><div class="nm" id="dName">…</div><div class="meta" id="dMeta"></div><div class="proof" id="dProof"></div>'
-   + '<div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="dNext">Set up next draw</button><button class="btn ghost" id="dVoid">Void this draw</button></div></div></div>';
-  $('dBy').value = localStorage.getItem('hh_draw_by') || '';
-  function refFrom(){ api({ action:'pool', mechanic:m.tab, round:$('dRound').value.trim() }).then(function(j){ if(j&&j.ok) $('dFrom').value = j.from?localInput(j.from):'' }) }
-  refFrom(); $('dRound').addEventListener('change', refFrom);
-  $('dPool').onclick = function(){ showPool(m) };
+   + '</div><div style="display:flex;justify-content:center;margin-top:18px"><button class="btn gold" id="dGo" style="font-size:18px;padding:16px 40px">🎲 Randomize winner</button></div>'
+   + '<p id="dErr" style="color:#ff9aa8;min-height:18px;margin:10px 0 0;text-align:center"></p>'
+   + '<div class="reel" id="dReel"><div class="mono" style="color:var(--dim);font-size:11px">Winner</div><div class="nm" id="dName">…</div><div class="meta" id="dMeta"></div>'
+   + '<div style="margin-top:16px;display:flex;justify-content:center"><button class="btn" id="dNext">Draw another prize</button></div></div></div>';
   $('dGo').onclick = function(){ doDraw(m) };
-  $('dNext').onclick = function(){ $('dReel').style.display='none'; DRAW.id = newDrawId(); $('dGo').disabled=false; $('dPrize').value=''; $('dValue').value=''; showPool(m) };
-  $('dVoid').onclick = function(){ voidIt(m) };
-}
-
-function drawParams(m){
-  var p = { mechanic:m.tab, mode:$('dMode').value, round:$('dRound').value.trim(), excludeRoundWinners:$('dEx').checked?'1':'0' };
-  if($('dFrom').value) p.from = new Date($('dFrom').value).toISOString();
-  if($('dTo').value) p.to = new Date($('dTo').value).toISOString();
-  return p;
-}
-
-function showPool(m){
-  $('dErr').textContent=''; $('dPoolOut').innerHTML='<div class="empty"><b>Loading pool…</b></div>';
-  api(Object.assign({ action:'pool' }, drawParams(m))).then(function(j){
-    if(!j||!j.ok){ $('dPoolOut').innerHTML=''; $('dErr').textContent='Could not load the pool ('+esc(j&&j.error)+').'; return; }
-    if(!j.people.length){ $('dPoolOut').innerHTML='<div class="empty"><b>Nobody in this pool</b><span>No entries in that time window.</span></div>'; return; }
-    $('dPoolOut').innerHTML = '<p style="color:var(--mute);margin:16px 0 0">'+j.entrants+' people · '+j.totalTickets+' tickets · window '+(j.from?new Date(j.from).toLocaleString():'all time')+' → '+new Date(j.to).toLocaleString()+'</p>'
-      + '<div class="pool tw"><table class="tbl"><tr><th style="text-align:left">Customer</th><th>Entries</th><th>Tickets</th><th>Chance</th></tr>'
-      + j.people.map(function(x){ return '<tr><td>'+esc(x.name||'(guest)')+'<small>'+esc(x.email||'')+'</small></td><td>'+x.entries+'</td><td>'+x.tickets+'</td><td>'+x.chance+'%</td></tr>' }).join('') + '</table></div>';
-  });
+  $('dNext').onclick = function(){ $('dReel').style.display='none'; DRAW.id = newDrawId(); $('dGo').disabled=false; $('dPrize').value=''; $('dValue').value=''; $('dPrize').focus() };
 }
 
 function doDraw(m){
   var prize=$('dPrize').value.trim(), value=$('dValue').value;
-  if(!prize){ $('dErr').textContent='Enter the prize first.'; return; }
-  if(value===''||Number(value)<0){ $('dErr').textContent='Enter the prize value (0 is fine).'; return; }
-  if(!confirm('Draw the '+m.label+' winner for "'+prize+'" ($'+Number(value).toFixed(2)+')?\n\nThis is final and is logged permanently.')) return;
-  localStorage.setItem('hh_draw_by', $('dBy').value.trim());
+  if(!prize){ $('dErr').textContent='Type the prize first.'; return; }
+  if(value===''||Number(value)<0){ $('dErr').textContent='Type the prize value.'; return; }
   $('dGo').disabled=true; $('dErr').textContent='';
-  var p = Object.assign({ action:'draw', drawId:DRAW.id, prize:prize, value:value, currency:'USD', by:$('dBy').value.trim(), notes:$('dNotes').value.trim(), clientSeed:rndHex(32) }, drawParams(m));
-  $('dReel').style.display='block'; $('dName').textContent='Drawing…'; $('dMeta').textContent=''; $('dProof').textContent='';
+  var p = { action:'draw', drawId:DRAW.id, mechanic:m.tab, mode:'weighted', round:todayKey(), excludeRoundWinners:'1', prize:prize, value:value, currency:'USD', by:'', notes:'', clientSeed:rndHex(32) };
+  $('dReel').style.display='block'; $('dName').textContent='Drawing…'; $('dMeta').textContent='';
   api(p).then(function(j){
-    if(!j||!j.ok){ $('dReel').style.display='none'; $('dGo').disabled=false; $('dErr').textContent = j&&j.error==='empty_pool' ? 'Nobody is in this pool, so there is no one to draw.' : 'The draw did not run ('+esc(j&&j.error)+'). Nothing was logged.'; return; }
+    if(!j||!j.ok){ $('dReel').style.display='none'; $('dGo').disabled=false; $('dErr').textContent = j&&j.error==='empty_pool' ? 'No entries to draw from yet.' : 'The draw did not run ('+esc(j&&j.error)+'). Nothing was logged.'; return; }
     var d=j.draw, names=(j.reel&&j.reel.length?j.reel:[d['Winner Name']]), t0=Date.now(), dur=j.repeat?0:4200;
     (function spin(){ var e=Date.now()-t0; if(e<dur){ $('dName').textContent=names[Math.floor(Math.random()*names.length)]; setTimeout(spin, 50+e/18); return; }
       $('dName').textContent = '🏆 '+(d['Winner Name']||'(guest)');
-      $('dMeta').innerHTML = esc(d['Winner Email'])+'<br>Wins <b>'+esc(d['Prize'])+'</b> · '+money(d['Prize Value'])+'<br>'+esc(d['Winner Entries'])+' of '+esc(d['Total Entries In Pool'])+' entries · '+esc(d['Win Chance %'])+'% chance · ticket #'+esc(d['Winning Ticket #'])+(j.repeat?'<br><i>(already drawn – showing the logged result)</i>':'');
-      $('dProof').textContent = 'Draw ID '+d['Draw ID']+' · '+new Date(d['Drawn At']).toLocaleString()+'\nPool hash '+d['Pool Hash (SHA-256)']+'\nServer seed '+d['Server Seed']+'\nClient seed '+d['Client Seed'];
-      DRAW.last = d['Draw ID']; renderHistory(m.tab);
+      $('dMeta').innerHTML = esc(d['Winner Email'])+'<br>Wins <b>'+esc(d['Prize'])+'</b> · '+money(d['Prize Value'])+'<br>'+esc(new Date(d['Drawn At']).toLocaleString());
+      renderHistory(m.tab);
     })();
-  }).catch(function(){ $('dGo').disabled=false; $('dErr').textContent='Connection failed. Press Draw again: it reuses the same Draw ID, so it can never pick twice.'; });
+  }).catch(function(){ $('dGo').disabled=false; $('dErr').textContent='Connection failed. Press the button again; it can never pick twice.'; });
 }
 
-function voidIt(m){
-  if(!DRAW.last) return;
-  var why = prompt('Why void this draw? (e.g. winner did not respond). It stays in the log marked Void.');
-  if(!why) return;
-  api({ action:'void', drawId:DRAW.last, reason:why }).then(function(j){
-    if(j&&j.ok){ $('dMeta').innerHTML += '<br><b style="color:#ff9aa8">VOIDED</b>'; renderHistory(m.tab) } else alert('Could not void ('+(j&&j.error)+')');
-  });
-}
-
-/* ---------- Winners history + totals by week / month / year ---------- */
-var HPER='all';
+/* ---------- Winners log (simple) ---------- */
 function renderHistory(tab){
   var el=$('hist'); if(!el) return;
   api(tab?{action:'winners',mechanic:tab}:{action:'winners'}).then(function(j){
     if(!$('hist')) return;
-    var rows=(j&&j.ok)?j.rows:[], now=new Date();
-    function inP(d){ d=new Date(d); if(HPER==='week'){ var w=new Date(now); w.setHours(0,0,0,0); w.setDate(w.getDate()-((w.getDay()+6)%7)); return d>=w }
-      if(HPER==='month') return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
-      if(HPER==='year') return d.getFullYear()===now.getFullYear(); return true }
-    var f=rows.filter(function(r){return inP(r['Drawn At'])}), v=f.filter(function(r){return r['Status']==='Valid'});
-    var total=v.reduce(function(a,r){return a+(Number(r['Prize Value'])||0)},0);
-    el.innerHTML = SH(4,'Records','Winners log', tab?'Every draw for this offer, newest first.':'Every draw across all offers, newest first.')
-      + '<div class="wf">'+[['week','This week'],['month','This month'],['year','This year'],['all','All time']].map(function(x){return '<button class="btn '+(HPER===x[0]?'':'ghost')+'" data-p="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
-      + '<div class="tiles">'+TILE('#ffd447',v.length,'Prizes given','Valid draws')+TILE('#ff5fd0',money(total),'Prize value','Valid draws')+TILE('#5dffc4',new Set(v.map(function(r){return r['Winner Email']||r['Winner Name']})).size,'Different winners','Valid draws')+'</div>'
-      + '<div class="g tw">'+(f.length?'<table class="tbl"><tr><th style="text-align:left">Winner</th><th>When</th><th>Offer</th><th>Round</th><th>Prize</th><th>Value</th><th>Odds</th><th>Status</th></tr>'
-        + f.map(function(r){ return '<tr><td>'+esc(r['Winner Name'])+'<small>'+esc(r['Winner Email'])+'</small></td><td>'+esc(new Date(r['Drawn At']).toLocaleString())+'<small>'+esc(r['Draw ID'])+'</small></td><td>'+esc(r['Offer'])+'</td><td>'+esc(r['Round / Draw Name'])+'</td><td>'+esc(r['Prize'])+'</td><td>'+money(r['Prize Value'])+'</td><td>'+esc(r['Winner Entries'])+'/'+esc(r['Total Entries In Pool'])+'<small>'+esc(r['Win Chance %'])+'%</small></td><td class="'+(r['Status']==='Valid'?'st-v':'st-x')+'">'+esc(r['Status'])+'</td></tr>' }).join('')+'</table>'
-        : '<div class="empty"><b>No draws yet</b><span>Winners appear here the moment they are drawn.</span></div>')+'</div>';
-    [].forEach.call(el.querySelectorAll('.wf button'),function(b){ b.onclick=function(){ HPER=b.getAttribute('data-p'); renderHistory(tab) } });
+    var rows=((j&&j.ok)?j.rows:[]).filter(function(r){return r['Status']==='Valid'});
+    el.innerHTML = SH(4,'Records','Winners', 'Every winner is saved automatically.')
+      + '<div class="g tw">'+(rows.length?'<table class="tbl"><tr><th style="text-align:left">Date</th>'+(tab?'':'<th>Offer</th>')+'<th>Winner</th><th>Prize</th><th>Value</th></tr>'
+        + rows.map(function(r){ return '<tr><td style="text-align:left">'+esc(new Date(r['Drawn At']).toLocaleDateString())+'</td>'+(tab?'':'<td>'+esc(r['Offer'])+'</td>')+'<td>'+esc(r['Winner Name']||'(guest)')+'<small>'+esc(r['Winner Email'])+'</small></td><td>'+esc(r['Prize'])+'</td><td>'+money(r['Prize Value'])+'</td></tr>' }).join('')+'</table>'
+        : '<div class="empty"><b>No winners yet</b></div>')+'</div>';
   });
 }
 
