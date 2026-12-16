@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HoloHunterz Entries Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f2f4ff;--mute:#b9bddb;--dim:#7f84ab;--bg:#04040b;--pan:#0d0a24;--line:rgba(255,255,255,.14);--cyan:#38e8ff;--mint:#5dffc4;--violet:#a47cff;--pink:#ff5fd0;--gold:#ffd447;--orange:#ff9a4d;--t1:#ffd447;--t2:#ff9a4d;--t3:#ff5fd0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.4 Outfit,system-ui,sans-serif;min-height:100vh;background:
+radial-gradient(900px 500px at 12% -5%,rgba(164,124,255,.22),transparent 60%),
+radial-gradient(800px 500px at 95% 8%,rgba(56,232,255,.14),transparent 60%),
+radial-gradient(700px 500px at 50% 105%,rgba(255,95,208,.12),transparent 60%),var(--bg);background-attachment:fixed;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1.2px 1.2px at 12% 20%,#fff8,transparent),radial-gradient(1.2px 1.2px at 78% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#ffd44788,transparent),radial-gradient(1.2px 1.2px at 90% 60%,#38e8ff88,transparent),radial-gradient(1px 1px at 25% 88%,#fff6,transparent),radial-gradient(1.4px 1.4px at 62% 38%,#ff5fd066,transparent);animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.7}}
+.w{max-width:1180px;margin:auto;padding:0 20px 90px;position:relative}
+.mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em}
+.hero{padding:34px 0 10px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:9px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:8px 16px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.04)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint),0 0 20px var(--mint)}
+h1{font:clamp(38px,6.5vw,68px)/1.02 'Mochiy Pop P One',Outfit;margin:16px 0 8px;background:linear-gradient(100deg,var(--t1),var(--t2) 50%,var(--t3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,154,77,.28))}
+.lead{font:500 clamp(15px,2vw,19px) Outfit;color:var(--gold);margin:0}
+.by{display:flex;align-items:center;gap:12px;margin-top:20px}.logo{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:20px 'Mochiy Pop P One';background:linear-gradient(135deg,#38c8ff,#a47cff 60%,#ff5fd0);box-shadow:0 0 24px rgba(56,200,255,.4);color:#fff}
+.by b{font-weight:700}.by small{display:block;color:var(--dim);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin:26px 0 8px}
+.t{position:relative;text-align:center;padding:26px 14px 16px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--a) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 10%,transparent),rgba(255,255,255,.015)),var(--pan);box-shadow:0 0 26px color-mix(in srgb,var(--a) 18%,transparent);transition:.25s;overflow:visible}
+.t:before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:3px;background:var(--a);box-shadow:0 0 14px var(--a)}
+.t:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 0 38px color-mix(in srgb,var(--a) 40%,transparent)}
+.t .v{font:clamp(26px,3.6vw,38px)/1.1 'Mochiy Pop P One',Outfit;color:var(--a);text-shadow:0 0 22px color-mix(in srgb,var(--a) 45%,transparent);word-break:break-word;white-space:nowrap}
+.t .l{font-weight:700;font-size:16px;margin-top:6px}
+.t .s{margin-top:12px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.sec{padding-top:46px;scroll-margin-top:70px}
+.sh{text-align:center;margin-bottom:24px}
+.sh .no{display:inline-flex;align-items:center;gap:14px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.sh .no b{padding:7px 10px;border-radius:9px;border:1px solid rgba(255,154,77,.55);background:rgba(255,154,77,.1);color:var(--gold);letter-spacing:.05em}
+.sh .no u{width:54px;height:1px;background:linear-gradient(90deg,var(--orange),transparent)}
+.sh h2{font:clamp(26px,4.4vw,44px)/1.08 'Mochiy Pop P One',Outfit;margin:14px 0 8px;background:linear-gradient(100deg,var(--t1),var(--t2) 50%,var(--t3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(255,154,77,.25))}
+.sh p{margin:0;color:var(--mute);font:500 clamp(14px,1.8vw,17px) Outfit}
+.g{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(120deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),var(--pan);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.g:hover{border-color:rgba(56,232,255,.4)}
+.empty{display:grid;place-items:center;text-align:center;min-height:140px;color:var(--mute);gap:6px}.empty b{font:20px 'Mochiy Pop P One';color:var(--ink)}
+.oc{border-radius:22px;padding:18px;border:1.5px solid color-mix(in srgb,var(--a) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 10%,transparent),rgba(13,10,36,.95) 65%);display:flex;flex-direction:column;gap:10px;transition:.2s;cursor:pointer}
+.oc:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 0 36px color-mix(in srgb,var(--a) 30%,transparent)}
+.oc h3{margin:0;font:800 18px/1.2 Outfit;color:var(--ink)}
+.oc .kick{font:700 10.5px 'JetBrains Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--a)}
+.oc .row3{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.oc .row3 div{flex:1;text-align:center}
+.oc .row3 b{display:block;font:700 19px 'Mochiy Pop P One',Outfit;color:var(--a)}
+.oc .row3 span{font:600 10px 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.nav{position:sticky;top:0;z-index:30;padding:12px 0;margin:0 -20px;padding-left:20px;padding-right:20px;background:linear-gradient(180deg,rgba(4,4,11,.92),rgba(4,4,11,.6));backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav button{flex:none;cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:var(--mute);font:700 13px Outfit;padding:9px 16px;border-radius:999px;transition:.2s}
+.nav button:hover{border-color:var(--cyan);color:#fff}.nav button.on{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#07051a!important;-webkit-text-fill-color:#07051a!important;border-color:transparent;box-shadow:0 0 20px rgba(56,232,255,.35)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 8px;min-width:640px}.tbl th{font:700 10.5px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:right;padding:0 12px 4px}.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:12px;text-align:right;background:rgba(255,255,255,.035);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:600 13.5px Outfit}.tbl td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px}.tbl td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0}.tbl tr:hover td{background:rgba(56,232,255,.07)}
+.tbl td small{display:block;color:var(--dim);font-weight:400;font-size:11.5px}
+.tw{overflow-x:auto}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font:700 14px Outfit;color:#07051a;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 6px 20px rgba(56,232,255,.25);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(56,232,255,.4)}.btn:active{transform:scale(.97)}
+input{background:#0a0820;color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:11px 13px;font:15px Outfit;width:100%}input:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,232,255,.15)}
+.gate{position:fixed;inset:0;background:rgba(3,2,12,.92);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:90;padding:20px}
+.gate .box{max-width:380px;width:100%;text-align:center}
+.gate h2{font:26px 'Mochiy Pop P One';margin:0 0 6px}
+.gate p{color:var(--mute);font-size:14px;margin:0 0 16px}
+.foot{text-align:center;color:var(--dim);font:500 12.5px Outfit;margin-top:50px}
+@media(max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.t{padding:22px 8px 12px}.t .l{font-size:14px}.t .s{font-size:9px;letter-spacing:.06em}.cls{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<div class="hero"><div><span class="chip"><i></i><span id="chip">LIVE</span></span><h1>Entries<br>Dashboard</h1><p class="lead">Who's entered, from which offer, updated live.</p>
+<div class="by"><div class="logo">HH</div><div><b>By HoloHunterz</b><small id="sub">Connecting…</small></div></div></div></div>
+
+<div class="nav" id="tabs"></div>
+<div id="body"></div>
+<div class="foot">Source: HoloHunterz Entries Tracker (Google Sheet via Apps Script) · auto-refreshes every 20s</div>
+</div>
+
+<div class="gate" id="gate"><div class="box g">
+<h2>Access key</h2>
+<p>This dashboard shows live entry data. Enter the access key once — it stays only in this browser, never in the page itself.</p>
+<input id="gk" type="password" placeholder="Access key" autocomplete="off">
+<div style="margin-top:14px"><button class="btn" id="gbtn">Unlock dashboard</button></div>
+<p id="gerr" style="color:#ff9aa8;min-height:18px;margin-top:10px"></p>
+</div></div>
+
+<script>
+var CONFIG = {
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbxjRzB1GfDpsQYQq3E39-osQaBHCn9JcqiUStEUkmV2YfVQlvgto2BDi9oof1jUCB_C7Q/exec',
+  refreshMs: 20000
+};
+var ACC=['#38e8ff','#5dffc4','#ffd447','#ff5fd0','#a47cff','#ff9a4d'];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n){return '$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function TILE(a,v,l,s){return '<div class="t" style="--a:'+a+'"><div class="v">'+esc(v)+'</div><div class="l">'+esc(l)+'</div><div class="s">'+esc(s)+'</div></div>'}
+function SH(n,label,title,sub){return '<div class="sh"><div class="no"><b>'+(n<10?'0':'')+n+'</b><u></u>'+esc(label)+'</div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'}
+
+var KEY = localStorage.getItem('hh_entries_key') || '';
+var VIEW = 'all';
+var TABS = null;
+
+function showGate(err){ $('gate').style.display='flex'; $('gerr').textContent = err || ''; }
+function hideGate(){ $('gate').style.display='none'; }
+$('gbtn').onclick = function(){
+  var v = $('gk').value.trim();
+  if(!v){ $('gerr').textContent='Enter the access key.'; return; }
+  KEY = v;
+  testKeyThenStart();
+};
+$('gk').addEventListener('keydown', function(e){ if(e.key==='Enter') $('gbtn').click(); });
+
+function api(params){
+  var qs = new URLSearchParams(Object.assign({ key: KEY }, params || {})).toString();
+  return fetch(CONFIG.webAppUrl + '?' + qs).then(function(r){ return r.json() });
+}
+
+function testKeyThenStart(){
+  api({ action: 'summary' }).then(function(j){
+    if(j && j.ok){
+      localStorage.setItem('hh_entries_key', KEY);
+      hideGate();
+      start();
+    } else {
+      showGate('Wrong key — try again.');
+    }
+  }).catch(function(){ showGate('Could not reach the tracker. Check your connection and try again.'); });
+}
+
+function start(){
+  load();
+  setInterval(load, CONFIG.refreshMs);
+}
+
+function load(){
+  api({ action: 'summary' }).then(function(j){
+    if(!j || !j.ok){ showGate('Session expired — enter the key again.'); return; }
+    TABS = j;
+    $('sub').textContent = 'Updated ' + new Date(j.now).toLocaleTimeString();
+    renderNav();
+    if(VIEW === 'all') renderAll(j); else renderOne(VIEW);
+  }).catch(function(){ $('sub').textContent = 'Connection lost — retrying…'; });
+}
+
+function renderNav(){
+  var tabs = [['all','All offers']].concat(TABS.mechanics.map(function(m){ return [m.tab, m.label] }));
+  $('tabs').innerHTML = tabs.map(function(t){ return '<button data-v="'+esc(t[0])+'" class="'+(VIEW===t[0]?'on':'')+'">'+esc(t[1])+'</button>' }).join('');
+  [].forEach.call($('tabs').querySelectorAll('button'), function(b){
+    b.onclick = function(){ VIEW = b.getAttribute('data-v'); load() };
+  });
+}
+
+function renderAll(j){
+  var h = TILE('#38e8ff', j.grandTotalEntries||0, 'Total entries', 'All offers combined')
+        + TILE('#ffd447', money(j.grandTotalRevenue), 'Revenue', 'All offers combined')
+        + TILE('#5dffc4', j.mechanics.reduce(function(a,m){return a+m.entrants},0), 'Entrants', 'Summed per offer');
+  var body = '<div class="tiles">'+h+'</div>'
+    + '<div class="sec">' + SH(1,'Every mechanic','Entries by offer','Tap a card to see who entered and their order details.') + '</div>'
+    + '<div class="cls">' + j.mechanics.map(function(m,i){
+        return '<div class="oc" style="--a:'+ACC[i%ACC.length]+'" data-v="'+esc(m.tab)+'"><span class="kick">'+esc(m.label)+'</span><h3>'+esc(m.label)+'</h3>'
+          + '<div class="row3"><div><b>'+(m.totalEntries||0)+'</b><span>Entries</span></div><div><b>'+money(m.totalRevenue)+'</b><span>Revenue</span></div><div><b>'+(m.entrants||0)+'</b><span>Entrants</span></div></div></div>';
+      }).join('') + '</div>';
+  $('body').innerHTML = body;
+  [].forEach.call($('body').querySelectorAll('.oc'), function(c){
+    c.onclick = function(){ VIEW = c.getAttribute('data-v'); load() };
+  });
+}
+
+function renderOne(tab){
+  var m = TABS.mechanics.filter(function(x){ return x.tab===tab })[0];
+  if(!m){ VIEW='all'; renderAll(TABS); return; }
+  $('body').innerHTML = '<div class="tiles">'
+    + TILE('#38e8ff', m.totalEntries||0, 'Entries', m.label)
+    + TILE('#ffd447', money(m.totalRevenue), 'Revenue', m.label)
+    + TILE('#5dffc4', m.entrants||0, 'Entrants', m.label)
+    + '</div><div class="sec">' + SH(2,'Order-level detail','Entry list', 'Newest first, up to 500 rows.') + '<div class="g tw" id="elist"><div class="empty"><b>Loading…</b></div></div></div>';
+  api({ action: 'entries', mechanic: tab }).then(function(j){
+    if(!j || !j.ok){ $('elist').innerHTML = '<div class="empty"><b>Could not load</b></div>'; return; }
+    if(!j.rows.length){ $('elist').innerHTML = '<div class="empty"><b>No entries yet</b><span>They will appear the moment an order comes in.</span></div>'; return; }
+    var rows = j.rows.map(function(r){
+      return '<tr><td>'+esc(r.name||'(guest)')+'<small>'+esc(r.email||'')+'</small></td>'
+        + '<td>'+esc(new Date(r.date).toLocaleString())+'</td>'
+        + '<td>'+esc(r.orderNumber)+'</td>'
+        + '<td>'+esc(r.product)+'<small>'+esc(r.variant||'')+' '+esc(r.language||'')+'</small></td>'
+        + '<td>'+esc(r.qty)+'</td>'
+        + '<td>'+money(r.revenue)+'</td>'
+        + '<td>'+esc(r.entries)+'</td></tr>';
+    }).join('');
+    $('elist').innerHTML = '<table class="tbl"><tr><th style="text-align:left">Customer</th><th>Date</th><th>Order #</th><th>Product</th><th>Qty</th><th>Revenue</th><th>Entries</th></tr>'+rows+'</table>';
+  });
+}
+
+if(KEY){ testKeyThenStart(); } else { showGate(); }
+</script>
+</body></html>
