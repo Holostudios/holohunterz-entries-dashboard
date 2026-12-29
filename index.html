@@ -74,6 +74,14 @@ input{background:#0a0820;color:var(--ink);border:1px solid rgba(255,255,255,.2);
 .pool{max-height:260px;overflow:auto;margin-top:12px}
 .st-v{color:var(--mint)}.st-x{color:#ff9aa8;text-decoration:line-through}
 .wf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+/* Friday roll-out */
+.ro{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.rc{border-radius:22px;padding:18px;border:1.5px solid color-mix(in srgb,var(--a) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 10%,transparent),rgba(13,10,36,.95) 65%);display:flex;flex-direction:column;gap:9px;min-width:0}
+.rc .kick{font:700 10.5px 'JetBrains Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--a)}
+.rc .who{font:24px/1.15 'Mochiy Pop P One',Outfit;overflow-wrap:anywhere}.rc .pz{font-weight:700;overflow-wrap:anywhere}.rc small{color:var(--mute)}
+.pst{align-self:flex-start;border-radius:999px;padding:5px 12px;font:700 12px Outfit;border:1px solid currentColor}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}.act .btn{padding:9px 15px;font-size:13px}
+.names{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.names span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;background:rgba(255,255,255,.04);overflow-wrap:anywhere}.names i{font-style:normal;color:var(--dim);font-size:12px;margin-left:6px}
 @media(max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.t{padding:22px 8px 12px}.t .l{font-size:14px}.t .s{font-size:9px;letter-spacing:.06em}.cls{grid-template-columns:1fr}}
 </style></head><body><div class="w">
 <div class="hero"><div><span class="chip"><i></i><span id="chip">LIVE</span></span><h1>Entries<br>Dashboard</h1><p class="lead">Who's entered, from which offer, updated live.</p>
@@ -155,12 +163,12 @@ function load(){
     TABS = j;
     $('sub').textContent = 'Updated ' + new Date(j.now).toLocaleTimeString();
     renderNav();
-    if(VIEW === 'all') renderAll(j); else renderOne(VIEW);
+    if(VIEW === 'all') renderAll(j); else if(VIEW === 'friday') renderFriday(); else renderOne(VIEW);
   }).catch(function(){ $('sub').textContent = 'Connection lost, retrying…'; });
 }
 
 function renderNav(){
-  var tabs = [['all','All offers']].concat(TABS.mechanics.map(function(m){ return [m.tab, m.label] }));
+  var tabs = [['all','All offers'],['friday','Friday roll-out']].concat(TABS.mechanics.map(function(m){ return [m.tab, m.label] }));
   $('tabs').innerHTML = tabs.map(function(t){ return '<button data-v="'+esc(t[0])+'" class="'+(VIEW===t[0]?'on':'')+'">'+esc(t[1])+'</button>' }).join('');
   [].forEach.call($('tabs').querySelectorAll('button'), function(b){
     b.onclick = function(){ VIEW = b.getAttribute('data-v'); load(); window.scrollTo(0,0) };
@@ -168,6 +176,10 @@ function renderNav(){
 }
 
 var BUILT = null;
+var HOW = {
+  'Weekly Giveaway': 'Every $30 spent = 1 entry. 2x on Double Entry Night. Counting is off until it goes live.',
+  'Likes Giveaway': 'Every 10 likes, one person is entered to win. Only chatters with a linked account can win.'
+};
 function renderAll(j){
   var tiles = TILE('#38e8ff', j.grandTotalEntries||0, 'Total entries', 'All offers combined')
         + TILE('#ffd447', money(j.grandTotalRevenue), 'Revenue', 'All offers combined')
@@ -205,7 +217,7 @@ function renderOne(tab){
   api({ action: 'entries', mechanic: tab }).then(function(j){
     if(!$('elist')) return;
     if(!j || !j.ok){ $('elist').innerHTML = '<div class="empty"><b>Could not load</b></div>'; return; }
-    if(!j.rows.length){ $('elist').innerHTML = '<div class="empty"><b>No entries yet</b><span>They will appear the moment an order comes in.</span></div>'; return; }
+    if(!j.rows.length){ $('elist').innerHTML = '<div class="empty"><b>No entries yet</b><span>'+esc(HOW[tab]||'They will appear the moment an order comes in.')+'</span></div>'; return; }
     var rows = j.rows.map(function(r){
       return '<tr><td>'+esc(r.name||'(guest)')+'<small>'+esc(r.email||'')+'</small></td>'
         + '<td>'+esc(new Date(r.date).toLocaleString())+'</td>'
@@ -219,6 +231,45 @@ function renderOne(tab){
   });
 }
 
+/* ---------- Friday roll-out (no emails or full names here, so it is safe to show on stream) ---------- */
+var PCOL = {'Ready':'#ffd447','Sending':'#38e8ff','Held':'#ff9a4d','Failed':'#ff9aa8','Paid':'#5dffc4','No account':'#ff9aa8','To send':'#ffd447','Sent':'#5dffc4'};
+var PTXT = {'Ready':'Credit not sent yet','Sending':'Sending credit','Held':'Credit on hold','Failed':'Credit failed','Paid':'Credit added','No account':'No store account','To send':'Prize to send','Sent':'Prize sent'};
+var ROLL = '', BUSY = false;
+function renderFriday(force){
+  if(BUSY && !force) return;
+  if(BUILT !== 'friday'){
+    BUILT = 'friday'; ROLL = '';
+    $('body').innerHTML = '<div class="tiles" id="tiles"></div><div class="sec">'+SH(1,'Winners','Friday roll-out','This week\'s winners by giveaway, plus older ones not paid yet.')+'<p id="roErr" role="status" style="color:#ff9aa8;text-align:center;min-height:20px;margin:0 0 10px"></p><div id="roWin"><div class="g empty"><b>Loading…</b></div></div></div><div class="sec" id="roPick"></div>';
+  }
+  api({ action:'rollout' }).then(function(j){
+    if(BUILT !== 'friday') return;
+    if(!j || !j.ok){ $('roErr').textContent = 'Could not load the winners, retrying…'; return; }
+    var sig = JSON.stringify([j.picks,j.winners]); if(sig === ROLL && !force) return; ROLL = sig;
+    var wait = j.winners.filter(function(w){ return w.payout!=='Paid' && w.payout!=='Sent' });
+    $('tiles').innerHTML = TILE('#ffd447', j.winners.filter(function(w){return w.thisWeek}).length, 'Winners', 'This week')
+      + TILE('#38e8ff', j.picks.filter(function(p){return p.eligible}).length, 'Names entered', 'Linked accounts only') + TILE('#ff9a4d', wait.length, 'To pay', money(wait.reduce(function(a,w){return a+w.value},0)));
+    var html = '';
+    j.giveaways.forEach(function(gv,i){
+      var ws = j.winners.filter(function(w){ return w.giveaway===gv }); if(!ws.length) return;
+      html += '<h3 style="margin:26px 0 12px;text-align:center">'+esc(gv)+'</h3><div class="ro">'+ws.map(function(w){
+        return '<div class="rc" style="--a:'+ACC[i%ACC.length]+'"><span class="kick">'+esc(gv)+(w.thisWeek?'':' · older')+'</span><div class="who">'+esc(w.name)+'</div><div class="pz">'+esc(w.prize)+' · '+money(w.value)+'</div>'
+          + '<span class="pst" style="color:'+(PCOL[w.payout]||'#fff')+'">'+esc(PTXT[w.payout]||w.payout)+'</span><small>Won '+esc(new Date(w.at).toLocaleDateString())+'</small>'
+          + (w.payout==='To send'?'<div class="act"><button class="btn" data-id="'+esc(w.id)+'">Mark prize sent</button></div>':'')+'</div>';
+      }).join('')+'</div>';
+    });
+    $('roWin').innerHTML = html || '<div class="g empty"><b>No winners yet</b><span>Winners show up here as soon as they are drawn or picked.</span></div>';
+    [].forEach.call($('roWin').querySelectorAll('button'), function(b){ b.onclick = function(){ stepPayout(b) } });
+    $('roPick').innerHTML = SH(2,'Entered this week','Names picked on stream','Draw the winner from the giveaway\'s own tab.')
+      + (j.giveaways.map(function(gv){ var ps=j.picks.filter(function(p){return p.giveaway===gv}); return ps.length?'<div class="g" style="margin-bottom:14px"><h3 style="margin:0 0 14px;text-align:center">'+esc(gv)+' · '+ps.filter(function(p){return p.eligible}).length+' can win</h3><div class="names">'+ps.map(function(p){return '<span'+(p.eligible?'':' style="opacity:.55"')+'>'+esc(p.name)+'<i>'+esc(p.platform)+(p.eligible?'':' · '+esc(p.reason))+'</i></span>'}).join('')+'</div></div>':'' }).join('')
+      || '<div class="g empty"><b>No names yet</b><span>Every 10 likes, one person is entered to win.</span></div>');
+  }).catch(function(){ if($('roErr')) $('roErr').textContent = 'Connection lost, retrying…'; });
+}
+function stepPayout(b){
+  BUSY = true; b.disabled = true; $('roErr').textContent = '';
+  api({ action:'payout', drawId:b.getAttribute('data-id'), from:'To send', status:'Sent' }).then(function(j){ BUSY=false; if(!j||!j.ok) $('roErr').textContent = 'That did not save ('+(j&&j.error||'no reply')+').'; renderFriday(true); })
+    .catch(function(){ BUSY=false; $('roErr').textContent='Connection failed. Check the status before trying again.'; renderFriday(true); });
+}
+
 /* ---------- Winner draw (the pick happens on Google's server; this page only asks for it and shows it) ---------- */
 function rndHex(n){ var a=new Uint8Array(n); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('') }
 function newDrawId(){ return 'D'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+rndHex(6) }
@@ -229,9 +280,10 @@ function todayKey(){ var d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezone
 function buildDraw(m){
   DRAW = { id: newDrawId(), tab: m.tab };
   $('drawsec').innerHTML = SH(3,'Pick the winner','Draw a winner: '+m.label, new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}))
-   + '<div class="g"><div class="dr" style="grid-template-columns:2fr 1fr">'
+   + '<div class="g"><div class="dr" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">'
    + '<label>Prize<input id="dPrize" placeholder="e.g. Prismatic Evolutions ETB" maxlength="200"></label>'
    + '<label>Prize value (USD)<input id="dValue" type="number" min="0" step="0.01" placeholder="0.00"></label>'
+   + '<label>Prize type<select id="dType"><option value="item">Item</option><option value="credit">Store credit</option></select></label>'
    + '</div><div style="display:flex;justify-content:center;margin-top:18px"><button class="btn gold" id="dGo" style="font-size:18px;padding:16px 40px">🎲 Randomize winner</button></div>'
    + '<p id="dErr" style="color:#ff9aa8;min-height:18px;margin:10px 0 0;text-align:center"></p>'
    + '<div class="reel" id="dReel"><div class="mono" style="color:var(--dim);font-size:11px">Winner</div><div class="nm" id="dName">…</div><div class="meta" id="dMeta"></div>'
@@ -245,7 +297,7 @@ function doDraw(m){
   if(!prize){ $('dErr').textContent='Type the prize first.'; return; }
   if(value===''||Number(value)<0){ $('dErr').textContent='Type the prize value.'; return; }
   $('dGo').disabled=true; $('dErr').textContent='';
-  var p = { action:'draw', drawId:DRAW.id, mechanic:m.tab, mode:'weighted', round:todayKey(), excludeRoundWinners:'1', prize:prize, value:value, currency:'USD', by:'', notes:'', clientSeed:rndHex(32) };
+  var p = { action:'draw', drawId:DRAW.id, mechanic:m.tab, mode:'weighted', round:todayKey(), excludeRoundWinners:'1', prize:prize, value:value, currency:'USD', type:$('dType').value, by:'', notes:'', clientSeed:rndHex(32) };
   $('dReel').style.display='block'; $('dName').textContent='Drawing…'; $('dMeta').textContent='';
   api(p).then(function(j){
     if(!j||!j.ok){ $('dReel').style.display='none'; $('dGo').disabled=false; $('dErr').textContent = j&&j.error==='empty_pool' ? 'No entries to draw from yet.' : 'The draw did not run ('+esc(j&&j.error)+'). Nothing was logged.'; return; }
