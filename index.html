@@ -49,6 +49,9 @@ h1{font:clamp(38px,6.5vw,68px)/1.02 'Mochiy Pop P One',Outfit;margin:16px 0 8px;
 .nav button:hover{border-color:var(--cyan);color:#fff}.nav button.on{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#07051a!important;-webkit-text-fill-color:#07051a!important;border-color:transparent;box-shadow:0 0 20px rgba(56,232,255,.35)}
 .tbl{width:100%;border-collapse:separate;border-spacing:0 8px;min-width:640px}.tbl th{font:700 10.5px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:right;padding:0 12px 4px}.tbl th:first-child,.tbl td:first-child{text-align:left}
 .tbl td{padding:12px;text-align:right;background:rgba(255,255,255,.035);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:600 13.5px Outfit}.tbl td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px}.tbl td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0}.tbl tr:hover td{background:rgba(56,232,255,.07)}
+.oc{min-width:0}.one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.tbl .one{max-width:340px;margin-left:auto}
+.pzr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin:0 0 10px}.pzr input,.pzr select{min-width:0;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#0b0a1c;color:var(--ink);font:600 15px Outfit}#fpBox .two{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}@media(max-width:560px){.pzr{grid-template-columns:minmax(0,1fr) auto}.pzr input{grid-column:1/-1}}
+.five{list-style:none;margin:0;padding:0}.five li{margin:4px 0;overflow-wrap:anywhere}.fri .five{font:700 18px/1.4 Outfit;color:var(--ink)}.nm .five{font-size:.72em;line-height:1.25}
 .tbl td small{display:block;color:var(--dim);font-weight:400;font-size:11.5px}
 .tw{overflow-x:auto}
 .btn{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font:700 14px Outfit;color:#07051a;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 6px 20px rgba(56,232,255,.25);transition:.2s}
@@ -71,9 +74,19 @@ input{background:#0a0820;color:var(--ink);border:1px solid rgba(255,255,255,.2);
 .reel .nm{font:clamp(26px,5vw,46px)/1.1 'Mochiy Pop P One',Outfit;color:var(--gold);text-shadow:0 0 26px rgba(255,212,71,.5);min-height:1.2em;word-break:break-word}
 .reel .meta{color:var(--mute);font-size:14px;margin-top:10px;line-height:1.6}
 .reel .proof{white-space:pre-wrap;font:500 10.5px 'JetBrains Mono';color:var(--dim);word-break:break-all;margin-top:12px;text-align:left}
+.wh{position:relative;width:min(100%,520px);margin:22px auto 0}.wh canvas{display:block;width:100%;height:auto}.wh:before{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);border:15px solid transparent;border-top:26px solid var(--gold);z-index:2;filter:drop-shadow(0 0 8px rgba(255,212,71,.7))}
 .pool{max-height:260px;overflow:auto;margin-top:12px}
 .st-v{color:var(--mint)}.st-x{color:#ff9aa8;text-decoration:line-through}
 .wf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+/* where someone entered: logo + colour. Static, no outside files. */
+.src{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:4px 11px 4px 8px;font:700 12.5px/1 Outfit;color:#fff;background:var(--b);white-space:nowrap}.src svg{width:15px;height:15px;fill:currentColor;flex:none}
+.src.kick{color:#071a02}.names.big span.n{display:inline-flex;align-items:center;gap:10px;padding:7px 8px 7px 15px;font-size:16px}.names.big span.n i{margin:0}.names i.src{color:#fff;font-size:12.5px}.names i.src.kick{color:#071a02}.wh{margin-top:34px!important}.wh:before{top:-28px!important}
+.fri{margin:22px 0 4px;border:2px solid rgba(255,212,71,.65);border-radius:24px;padding:22px 18px;text-align:center;background:radial-gradient(520px 180px at 50% 0,rgba(255,212,71,.2),transparent),var(--pan)}
+.fri .btn{font-size:clamp(18px,3.4vw,26px);padding:20px 34px;width:100%;max-width:640px;line-height:1.2}.fri p{margin:10px 0 0;color:var(--mute);font-weight:600}.fri p.warn{color:var(--gold)}.fri p.err{color:#ff9aa8;min-height:20px}
+.fri .two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}.fri .two .btn{width:auto;font-size:18px;padding:15px 28px}
+.mb{height:26px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);overflow:hidden;margin:14px 0 6px}.mb i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))}
+.top{border:1.5px solid rgba(255,212,71,.55);border-radius:20px;padding:18px;text-align:center;margin:16px 0;background:radial-gradient(400px 140px at 50% 0,rgba(255,212,71,.16),transparent)}.top b{display:block;font:24px/1.2 'Mochiy Pop P One',Outfit;color:var(--gold);overflow-wrap:anywhere}
+.sr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}.sr select{background:#0a0820;color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:11px 13px;font:15px Outfit;width:100%}
 /* Friday roll-out */
 .ro{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .rc{border-radius:22px;padding:18px;border:1.5px solid color-mix(in srgb,var(--a) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 10%,transparent),rgba(13,10,36,.95) 65%);display:flex;flex-direction:column;gap:9px;min-width:0}
@@ -87,6 +100,7 @@ input{background:#0a0820;color:var(--ink);border:1px solid rgba(255,255,255,.2);
 <div class="hero"><div><span class="chip"><i></i><span id="chip">LIVE</span></span><h1>Entries<br>Dashboard</h1><p class="lead">Who's entered, from which offer, updated live.</p>
 <div class="by"><div class="logo">HH</div><div><b>By HoloHunterz</b><small id="sub">Connecting…</small></div></div></div></div>
 
+<div id="friBox"></div>
 <div class="nav" id="tabs"></div>
 <div id="body"></div>
 <div class="foot">Source: HoloHunterz Entries Tracker (Google Sheet via Apps Script) · entry counts refresh every 20s · winners picked server-side and logged to the Winners Log tab</div>
@@ -163,12 +177,13 @@ function load(){
     TABS = j;
     $('sub').textContent = 'Updated ' + new Date(j.now).toLocaleTimeString();
     renderNav();
-    if(VIEW === 'all') renderAll(j); else if(VIEW === 'friday') renderFriday(); else renderOne(VIEW);
+    if(VIEW === 'all') renderAll(j); else if(VIEW === 'friday') renderFriday(); else if(VIEW === 'archive') renderArchive(); else if(VIEW === 'battles') renderBattles(); else if(VIEW === METER) renderMeter(); else renderOne(VIEW);
+    loadFriday();
   }).catch(function(){ $('sub').textContent = 'Connection lost, retrying…'; });
 }
 
 function renderNav(){
-  var tabs = [['all','All offers'],['friday','Friday roll-out']].concat(TABS.mechanics.map(function(m){ return [m.tab, m.label] }));
+  var tabs = [['all','All offers'],['friday','Friday roll-out']].concat(TABS.mechanics.map(function(m){ return [m.tab, m.label] })).concat([['battles','Battles'],['archive','Archive']]);
   $('tabs').innerHTML = tabs.map(function(t){ return '<button data-v="'+esc(t[0])+'" class="'+(VIEW===t[0]?'on':'')+'">'+esc(t[1])+'</button>' }).join('');
   [].forEach.call($('tabs').querySelectorAll('button'), function(b){
     b.onclick = function(){ VIEW = b.getAttribute('data-v'); load(); window.scrollTo(0,0) };
@@ -176,17 +191,36 @@ function renderNav(){
 }
 
 var BUILT = null;
-var HOW = {
-  'Weekly Giveaway': 'Every $30 spent = 1 entry. 2x on Double Entry Night. Counting is off until it goes live.',
-  'Likes Giveaway': 'Every 10 likes, one person is entered to win. Only chatters with a linked account can win.'
+var METER = 'Stack The Meter', FPOOL = 'Friday Pool';
+var WHO = {
+  'Friday Pool': 'One slice per win this week. One winner for each prize.',
+  'Likes Giveaway': 'Free to enter: subscribe or follow. No account yet? The win waits, and counts on Friday once they connect.',
+  'Mods Giveaway': 'Chat moderators only. Winner goes into the Friday pool.',
+  'Discord Giveaway': 'Discord members only. Winner goes into the Friday pool.'
 };
+var HOW = {
+  'Friday Pool': 'Every Likes, Mods and Discord win this week shows up here.',
+  'Mods Giveaway': 'Tonight\'s moderators only. A new list starts every night. Off until it goes live.',
+  'Discord Giveaway': 'Tonight\'s Discord entries. Drawn at 8 PM Pacific if the stream is live. Off until it goes live.',
+  'Weekly Giveaway': 'Every $30 spent = 1 entry. 2x on Double Entry Night. Counting is off until it goes live.',
+  'Likes Giveaway': 'Type !holo to enter this roll-out. A new list starts after each one. Off until it goes live.'
+};
+/* source logos */
+var SRC = {
+  youtube:['YouTube','#e60023','M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'],
+  twitch:['Twitch','#7c2cf5','M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z'],
+  kick:['Kick','#53fc18','M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z'],
+  discord:['Discord','#5865f2','M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z'],
+  mods:['Mods','#00875a','M12 1L3 4.5v6.7c0 5.4 3.8 9.6 9 11.8 5.2-2.2 9-6.4 9-11.8V4.500zM10.700 16.300L6.700 12.300l1.700-1.700 2.300 2.300 5-5 1.700 1.700z']
+};
+function BADGE(k, plain){ var x=SRC[k]; return x?'<i class="src '+k+'" style="--b:'+x[1]+';font-style:normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="'+x[2]+'"/></svg>'+(plain||x[0])+'</i>':'' }
 function renderAll(j){
   var tiles = TILE('#38e8ff', j.grandTotalEntries||0, 'Total entries', 'All offers combined')
         + TILE('#ffd447', money(j.grandTotalRevenue), 'Revenue', 'All offers combined')
         + TILE('#5dffc4', j.mechanics.reduce(function(a,m){return a+m.entrants},0), 'Entrants', 'Summed per offer');
   var cards = j.mechanics.map(function(m,i){
         return '<div class="oc" style="--a:'+ACC[i%ACC.length]+'" data-v="'+esc(m.tab)+'"><span class="kick">'+esc(m.label)+'</span><h3>'+esc(m.label)+'</h3>'
-          + '<div class="row3"><div><b>'+(m.totalEntries||0)+'</b><span>Entries</span></div><div><b>'+money(m.totalRevenue)+'</b><span>Revenue</span></div><div><b>'+(m.entrants||0)+'</b><span>Entrants</span></div></div></div>';
+          + '<div class="row3"><div><b>'+((m.now||{}).entries||0)+'</b><span>Entries now</span></div><div><b>'+money(m.totalRevenue)+'</b><span>Revenue</span></div><div><b>'+((m.now||{}).people||0)+'</b><span>People now</span></div></div></div>';
       }).join('');
   if(BUILT !== 'all'){
     BUILT = 'all';
@@ -207,61 +241,67 @@ function renderOne(tab){
   if(BUILT !== tab){
     BUILT = tab;
     $('body').innerHTML = '<div class="tiles" id="tiles"></div>'
+      + (m.chat?'':'<div class="sec">' + SH(1,'Live','Who is in now','Everyone in the next draw, with their entries.') + '<div class="names big" id="inow"><span>Loading…</span></div></div>')
       + '<div class="sec">' + SH(2,'Order-level detail','Entry list', 'Newest first, up to 500 rows.') + '<div class="g tw" id="elist"><div class="empty"><b>Loading…</b></div></div></div>'
       + '<div class="sec" id="drawsec"></div><div class="sec" id="hist"></div>';
     buildDraw(m); renderHistory(tab);
   }
-  $('tiles').innerHTML = TILE('#38e8ff', m.totalEntries||0, 'Entries', m.label)
+  $('tiles').innerHTML = TILE('#38e8ff', (m.now||{}).entries||0, 'Entries now', m.chat?'On the list now':'In the next draw')
     + TILE('#ffd447', money(m.totalRevenue), 'Revenue', m.label)
-    + TILE('#5dffc4', m.entrants||0, 'Entrants', m.label);
+    + TILE('#5dffc4', (m.now||{}).people||0, 'People now', m.chat?'On the list now':'In the next draw');
+  if(!m.chat) showIn(m);
+  if(isChat(tab)) loadWheel();
   api({ action: 'entries', mechanic: tab }).then(function(j){
     if(!$('elist')) return;
     if(!j || !j.ok){ $('elist').innerHTML = '<div class="empty"><b>Could not load</b></div>'; return; }
     if(!j.rows.length){ $('elist').innerHTML = '<div class="empty"><b>No entries yet</b><span>'+esc(HOW[tab]||'They will appear the moment an order comes in.')+'</span></div>'; return; }
     var rows = j.rows.map(function(r){
-      return '<tr><td>'+esc(r.name||'(guest)')+'<small>'+esc(r.email||'')+'</small></td>'
+      return '<tr><td>'+esc(r.name||r.orderNumber||'Order')+'</td>'
         + '<td>'+esc(new Date(r.date).toLocaleString())+'</td>'
         + '<td>'+esc(r.orderNumber)+'</td>'
-        + '<td>'+esc(r.product)+'<small>'+esc(r.variant||'')+' '+esc(r.language||'')+'</small></td>'
+        + '<td><span class="one">'+esc(shortSet(r.product,/\b(OP|EB|PRB|ST)-?\d\d\b/.test(r.product)?r.language:''))+'</span><small>'+esc(r.variant||'')+' '+esc(r.language||'')+'</small></td>'
         + '<td>'+esc(r.qty)+'</td>'
         + '<td>'+money(r.revenue)+'</td>'
-        + '<td>'+esc(r.entries)+'</td></tr>';
+        + '<td>'+esc(r.entries)+(/efunded/.test(r.note||'')?'<small>'+esc(r.note)+'</small>':'')+'</td></tr>';
     }).join('');
-    $('elist').innerHTML = '<table class="tbl"><tr><th style="text-align:left">Customer</th><th>Date</th><th>Order #</th><th>Product</th><th>Qty</th><th>Revenue</th><th>Entries</th></tr>'+rows+'</table>';
+    $('elist').innerHTML = '<table class="tbl"><tr><th style="text-align:left">Username</th><th>Date</th><th>Order #</th><th>Product</th><th>Qty</th><th>Revenue</th><th>Entries</th></tr>'+rows+'</table>';
   });
 }
 
 /* ---------- Friday roll-out (no emails or full names here, so it is safe to show on stream) ---------- */
-var PCOL = {'Ready':'#ffd447','Sending':'#38e8ff','Held':'#ff9a4d','Failed':'#ff9aa8','Paid':'#5dffc4','No account':'#ff9aa8','To send':'#ffd447','Sent':'#5dffc4'};
-var PTXT = {'Ready':'Credit not sent yet','Sending':'Sending credit','Held':'Credit on hold','Failed':'Credit failed','Paid':'Credit added','No account':'No store account','To send':'Prize to send','Sent':'Prize sent'};
+/* what the sheet calls 'Not linked' reads as this on screen */
+function why(r){ return r==='Not linked'?'Waiting for account':r }
+var PCOL = {'Waiting for account':'#ff9a4d','Entered':'#a47cff','Ready':'#ffd447','Sending':'#38e8ff','Held':'#ff9a4d','Failed':'#ff9aa8','Paid':'#5dffc4','No account':'#ff9aa8','To send':'#ffd447','Sent':'#5dffc4'};
+var PTXT = {'Ready':'Credit not sent yet','Sending':'Sending credit','Held':'Credit on hold','Entered':'In the Friday pool','Failed':'Credit failed','Paid':'Credit added','No account':'No store account','To send':'Prize to send','Sent':'Prize sent'};
 var ROLL = '', BUSY = false;
 function renderFriday(force){
   if(BUSY && !force) return;
   if(BUILT !== 'friday'){
     BUILT = 'friday'; ROLL = '';
-    $('body').innerHTML = '<div class="tiles" id="tiles"></div><div class="sec">'+SH(1,'Winners','Friday roll-out','This week\'s winners by giveaway, plus older ones not paid yet.')+'<p id="roErr" role="status" style="color:#ff9aa8;text-align:center;min-height:20px;margin:0 0 10px"></p><div id="roWin"><div class="g empty"><b>Loading…</b></div></div></div><div class="sec" id="roPick"></div>';
+    $('body').innerHTML = '<div class="tiles" id="tiles"></div><div class="sec">'+SH(1,'Winners','Friday roll-out','This week\'s winners by giveaway, plus older ones not paid yet.')+'<div class="g" id="fpBox" style="margin-bottom:18px"></div><p id="roErr" role="status" style="color:#ff9aa8;text-align:center;min-height:20px;margin:0 0 10px"></p><div id="roWin"><div class="g empty"><b>Loading…</b></div></div></div><div class="sec" id="roPick"></div>';
   }
+  paintPrizes();
   api({ action:'rollout' }).then(function(j){
     if(BUILT !== 'friday') return;
     if(!j || !j.ok){ $('roErr').textContent = 'Could not load the winners, retrying…'; return; }
     var sig = JSON.stringify([j.picks,j.winners]); if(sig === ROLL && !force) return; ROLL = sig;
-    var wait = j.winners.filter(function(w){ return w.payout!=='Paid' && w.payout!=='Sent' });
+    var wait = j.winners.filter(function(w){ return w.payout!=='Paid' && w.payout!=='Sent' && w.payout!=='Entered' });
     $('tiles').innerHTML = TILE('#ffd447', j.winners.filter(function(w){return w.thisWeek}).length, 'Winners', 'This week')
-      + TILE('#38e8ff', j.picks.filter(function(p){return p.eligible}).length, 'Names entered', 'Linked accounts only') + TILE('#ff9a4d', wait.length, 'To pay', money(wait.reduce(function(a,w){return a+w.value},0)));
+      + TILE('#38e8ff', j.picks.filter(function(p){return p.eligible}).length, 'Names entered', 'This week') + TILE('#ff9a4d', wait.length, 'To pay', money(wait.reduce(function(a,w){return a+w.value},0)));
     var html = '';
     j.giveaways.forEach(function(gv,i){
       var ws = j.winners.filter(function(w){ return w.giveaway===gv }); if(!ws.length) return;
       html += '<h3 style="margin:26px 0 12px;text-align:center">'+esc(gv)+'</h3><div class="ro">'+ws.map(function(w){
-        return '<div class="rc" style="--a:'+ACC[i%ACC.length]+'"><span class="kick">'+esc(gv)+(w.thisWeek?'':' · older')+'</span><div class="who">'+esc(w.name)+'</div><div class="pz">'+esc(w.prize)+' · '+money(w.value)+'</div>'
+        return '<div class="rc" style="--a:'+ACC[i%ACC.length]+'"><span class="kick">'+esc(gv)+(w.thisWeek?'':' · older')+'</span><div class="who">'+esc(w.name)+'</div><div class="pz">'+esc(w.prize)+(w.value?' · '+money(w.value):'')+'</div>'
           + '<span class="pst" style="color:'+(PCOL[w.payout]||'#fff')+'">'+esc(PTXT[w.payout]||w.payout)+'</span><small>Won '+esc(new Date(w.at).toLocaleDateString())+'</small>'
           + (w.payout==='To send'?'<div class="act"><button class="btn" data-id="'+esc(w.id)+'">Mark prize sent</button></div>':'')+'</div>';
       }).join('')+'</div>';
     });
-    $('roWin').innerHTML = html || '<div class="g empty"><b>No winners yet</b><span>Winners show up here as soon as they are drawn or picked.</span></div>';
+    $('roWin').innerHTML = html || '<div class="g empty"><b>No winners yet</b><span>Winners show up here as soon as they are drawn.</span></div>';
     [].forEach.call($('roWin').querySelectorAll('button'), function(b){ b.onclick = function(){ stepPayout(b) } });
-    $('roPick').innerHTML = SH(2,'Entered this week','Names picked on stream','Draw the winner from the giveaway\'s own tab.')
-      + (j.giveaways.map(function(gv){ var ps=j.picks.filter(function(p){return p.giveaway===gv}); return ps.length?'<div class="g" style="margin-bottom:14px"><h3 style="margin:0 0 14px;text-align:center">'+esc(gv)+' · '+ps.filter(function(p){return p.eligible}).length+' can win</h3><div class="names">'+ps.map(function(p){return '<span'+(p.eligible?'':' style="opacity:.55"')+'>'+esc(p.name)+'<i>'+esc(p.platform)+(p.eligible?'':' · '+esc(p.reason))+'</i></span>'}).join('')+'</div></div>':'' }).join('')
-      || '<div class="g empty"><b>No names yet</b><span>Every 10 likes, one person is entered to win.</span></div>');
+    $('roPick').innerHTML = SH(2,'Entered this week','Names entered from chat','Likes, Mods and Discord winners go into the Friday pool.')
+      + (j.giveaways.map(function(gv){ var ps=j.picks.filter(function(p){return p.giveaway===gv}); return ps.length?'<div class="g" style="margin-bottom:14px"><h3 style="margin:0 0 14px;text-align:center">'+esc(gv)+' · '+ps.filter(function(p){return p.eligible}).length+' can win</h3><div class="names">'+ps.map(function(p){return '<span'+(p.eligible?'':' style="opacity:.55"')+'>'+esc(p.name)+'<i>'+esc((SRC[p.src]||[p.platform])[0])+(p.reason?' · '+esc(why(p.reason)):'')+'</i></span>'}).join('')+'</div></div>':'' }).join('')
+      || '<div class="g empty"><b>No names yet</b><span>Viewers type !holo in chat to enter.</span></div>');
   }).catch(function(){ if($('roErr')) $('roErr').textContent = 'Connection lost, retrying…'; });
 }
 function stepPayout(b){
@@ -280,47 +320,248 @@ function todayKey(){ var d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezone
 function buildDraw(m){
   DRAW = { id: newDrawId(), tab: m.tab };
   $('drawsec').innerHTML = SH(3,'Pick the winner','Draw a winner: '+m.label, new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}))
-   + '<div class="g"><div class="dr" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">'
+   + '<div class="g">' + (m.chat ? (m.tab===FPOOL?'<input type="hidden" id="dPrize"><input type="hidden" id="dValue"><input type="hidden" id="dType"><button id="dGo" hidden></button>':'<input type="hidden" id="dPrize"><input type="hidden" id="dValue"><input type="hidden" id="dType"><p style="text-align:center;font-weight:700;color:var(--gold);margin:0 0 14px">Prize: 1 Friday pool entry</p><div style="display:flex;justify-content:center"><button class="btn gold" id="dGo">🎲 Draw this one now</button></div>') : '<div class="dr" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">'
    + '<label>Prize<input id="dPrize" placeholder="e.g. Prismatic Evolutions ETB" maxlength="200"></label>'
    + '<label>Prize value (USD)<input id="dValue" type="number" min="0" step="0.01" placeholder="0.00"></label>'
    + '<label>Prize type<select id="dType"><option value="item">Item</option><option value="credit">Store credit</option></select></label>'
-   + '</div><div style="display:flex;justify-content:center;margin-top:18px"><button class="btn gold" id="dGo" style="font-size:18px;padding:16px 40px">🎲 Randomize winner</button></div>'
+   + '</div><div style="display:flex;justify-content:center;margin-top:18px"><button class="btn gold" id="dGo" style="font-size:18px;padding:16px 40px">🎲 Randomize winner</button></div>')
    + '<p id="dErr" style="color:#ff9aa8;min-height:18px;margin:10px 0 0;text-align:center"></p>'
+   + (m.chat?'<p style="text-align:center;font-weight:700;margin:6px 0 0">'+WHO[m.tab]+' Faded names can\'t win yet.</p><div class="wh" id="wh" hidden><canvas id="wc" width="1040" height="1040" role="img" aria-label="Wheel with every name entered"></canvas></div><div class="names big pool" id="wn" style="margin-top:16px"></div>':'')
    + '<div class="reel" id="dReel"><div class="mono" style="color:var(--dim);font-size:11px">Winner</div><div class="nm" id="dName">…</div><div class="meta" id="dMeta"></div>'
-   + '<div style="margin-top:16px;display:flex;justify-content:center"><button class="btn" id="dNext">Draw another prize</button></div></div></div>';
+   + '<div style="margin-top:16px;display:flex;justify-content:center"><button class="btn" id="dNext">'+(m.chat?'Back to the wheel':'Draw another prize')+'</button></div></div></div>';
   $('dGo').onclick = function(){ doDraw(m) };
-  $('dNext').onclick = function(){ $('dReel').style.display='none'; DRAW.id = newDrawId(); $('dGo').disabled=false; $('dPrize').value=''; $('dValue').value=''; $('dPrize').focus() };
+  if(m.chat){ WHEEL=[]; ANG=0; SEEN=null; loadWheel(); }
+  $('dNext').onclick = function(){ $('dReel').style.display='none'; DRAW.id = newDrawId(); $('dGo').disabled=false; if(m.chat){ loadWheel(); return; } $('dPrize').value=''; $('dValue').value=''; $('dPrize').focus() };
+}
+
+/* The wheel shows every name. The winner is already chosen by the server from the names that can win; the wheel only lands on it. */
+function isChat(t){ return ((TABS&&TABS.mechanics)||[]).some(function(x){ return x.tab===t && x.chat }) }
+/* fair, fresh order every time: Fisher-Yates with the browser's crypto generator, no leftover bias */
+function rnd(n){ var a=new Uint32Array(1), lim=Math.floor(4294967296/n)*n; do{ crypto.getRandomValues(a) }while(a[0]>=lim); return a[0]%n }
+function shuffled(l){ l=l.slice(); for(var i=l.length-1;i>0;i--){ var j=rnd(i+1), t=l[i]; l[i]=l[j]; l[j]=t } return l }
+/* The server has already picked. This only shows it: every entrant passes by, in a new random order, faster when there are more. */
+function reelSpin(names, put, done){
+  var seq=[]; do{ seq=seq.concat(shuffled(names)) }while(seq.length<60);
+  var dur=Math.max(4200,seq.length*5.4), t0=performance.now(), at=0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+  (function f(){ var e=Math.min(1,(performance.now()-t0)/dur), to=Math.ceil(seq.length*(1-Math.pow(1-e,2))); if(to>at){ put(seq.slice(at,to)); at=to; } if(at<seq.length||e<1) return setTimeout(f,16); setTimeout(done,350); })();
+}
+function showIn(m){
+  api({ action:'pool', mechanic:m.tab }).then(function(j){ var el=$('inow'); if(!el||BUILT!==m.tab||!j||!j.ok) return;
+    el.innerHTML=j.people.map(function(p){ return '<span class="n">'+esc(p.name)+'<i>'+esc(p.entries)+(p.entries===1?' entry':' entries')+'</i></span>' }).join('')||'<span>Nobody yet</span>'; }).catch(function(){});
+}
+/* ---------- Battles: to look at only ---------- */
+/* Set names on screen (Shay, Dec 30 2026): a set with a code shows the code only, "OP-09 (JPN)", English "OP-09". Sets without a code keep their name.
+   Format words, amounts and anything after them stay. Display only: saved data, feeds and matching keep the full names. */
+function shortSet(t,lang){
+  var L={JAPANESE:'JPN',JP:'JPN',JPN:'JPN',CHINESE:'CHN',CN:'CHN',CHN:'CHN',KOREAN:'KOR',KR:'KOR',KOR:'KOR'};
+  t=String(t==null?'':t).replace(/\((Japanese|JP|Chinese|CN|Korean|KR)\)/ig,function(_,x){ return '('+L[x.toUpperCase()]+')' }).replace(/\s+/g,' ').trim();
+  t=t.replace(/\b(OP|EB|PRB|ST)-?(\d{2})\b(?!-\d)(.*)$/, function(_,a,b,rest){
+    var tag=/\((JPN|CHN|KOR)\)/.exec(rest), m=/(?:\s[-–]\s)?(?:\b(?:Sealed |Sleeved |Booster )*(?:Box|Bundle|Case|Display|Vault|VAULT|Packs?)\b|\b\d+[- ]?Packs?\b|\s[+·]\s|\((?!JPN|CHN|KOR)).*$/i.exec(rest), end=m?m[0].replace(/\s*\((JPN|CHN|KOR)\)/,''):'';
+    return a+'-'+b+(tag?' ('+tag[1]+')':'')+(end?(/^\s/.test(end)?'':' ')+end:'') });
+  var k=L[String(lang||'').toUpperCase()]; if(k&&t&&!/\((JPN|CHN|KOR)\)/.test(t)) t+=' ('+k+')';
+  return t.replace(/\s+/g,' ').trim();
+}
+function renderBattles(){
+  if(BUILT!=='battles'){ BUILT='battles'; $('body').innerHTML='<div class="sec">'+SH(1,'View only','Battles','Entries for the pack battle and the box battle, straight from the store.')+'<div class="cls" id="btl"><div class="g empty"><b>Loading…</b></div></div></div>'; }
+  api({ action:'battles' }).then(function(j){ var el=$('btl'); if(!el||!j||!j.ok) return; var b=j.battles, fresh=b&&Date.now()-new Date(b.at)<180000;
+    el.innerHTML=!fresh?'<div class="g empty"><b>No fresh numbers</b><span>The battle counter has not reported in the last 3 minutes.</span></div>':!b.list.length?'<div class="g empty"><b>No battles open right now</b><span>They open when the stream starts.</span></div>':
+      b.list.map(function(x,i){ return '<div class="oc" style="cursor:default;--a:'+(x.open?'#5dffc4':'#a47cff')+'"><span class="kick">'+(x.kind==='box'?'Box battle':'Pack battle')+' · '+(x.open?'open':'closed')+'</span><h3 class="one">'+esc(shortSet(x.title).replace(/^(Pack|Booster Box) Battle [-–] /i,''))+'</h3><div class="row3"><div><b>'+x.people+'</b><span>People</span></div><div><b>'+x.entries+'</b><span>Entries</span></div><div><b>'+esc(x.closes_at?new Date(x.closes_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'–')+'</b><span>'+(x.open?'Closes':'Closed')+'</span></div></div></div>' }).join('');
+  }).catch(function(){});
+}
+var WHEEL=[], ANG=0, SPIN=false, SEEN=null; // SEEN = newest draw this screen already knows
+function loadWheel(){
+  if(SPIN) return;
+  var tab=DRAW.tab;
+  api({ action:'wheel', mechanic:tab, round:todayKey(), excludeRoundWinners:'1' }).then(function(j){
+    if(SPIN || !$('wc') || DRAW.tab!==tab) return;
+    if(!j||!j.ok){ $('dErr').textContent='Could not load the names, retrying…'; return; }
+    var id=j.last?j.last.id:'', fresh=SEEN!==null&&id&&id!==SEEN||SEEN===null&&id&&Math.abs(Date.now()-new Date(j.last.at))<25000; SEEN=id;
+    if(fresh){ $('dReel').style.display='none'; replay(tab,id); return; } // a draw started by the server: spin it here too
+    if($('dReel').style.display==='block') return; // keep the last winner up until the next draw
+    WHEEL=j.names; showWheel();
+  }).catch(function(){});
+}
+function replay(tab,id){
+  SPIN=true;
+  api({ action:'wheel', mechanic:tab, draw:id }).then(function(j){ SPIN=false; if(!$('wc')||DRAW.tab!==tab||!j||!j.ok) return; if(tab===FPOOL) return landFive(j.names,j.winners); landOn(tab,j.names,j.winnerIndex,j.draw); }).catch(function(){ SPIN=false; });
+}
+function landOn(tab,names,idx,w){
+  var show=function(){ if(!$('dReel')||DRAW.tab!==tab) return; var x=names&&names[idx]; $('dReel').style.display='block'; $('dName').textContent='🏆 '+w['Winner Name'];
+    $('dMeta').innerHTML=(x?BADGE(x.src)+'<br>':'')+'Wins <b>'+esc(w['Prize'])+'</b><br>'+esc(new Date(w['Drawn At']).toLocaleString()); renderHistory(tab); };
+  if(names && idx>=0){ var o=shuffled(names.map(function(_,i){return i})); WHEEL=o.map(function(i){return names[i]}); idx=o.indexOf(idx); names=WHEEL; showWheel(); spinWheel(idx,show); } else show();
+}
+function showWheel(){
+  $('wh').hidden=!WHEEL.length; paintWheel(ANG);
+  $('wn').innerHTML=WHEEL.map(function(x){ return '<span class="n"'+(x.ok?'':' style="opacity:.55"')+'>'+esc(x.name)+(x.reason?'<i>'+esc(why(x.reason))+'</i>':'')+BADGE(x.src)+'</span>' }).join('') || '<span>No names yet</span>';
+}
+var LG={}; function LOGO(k){ return LG[k]=LG[k]||new Path2D(SRC[k][2]) }
+function paintWheel(ang){
+  var c=$('wc'); if(!c||!WHEEL.length) return;
+  var g=c.getContext('2d'), n=WHEEL.length, s=2*Math.PI/n, R=510, fs=Math.max(9,Math.min(38,R*s*.62));
+  g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,1040,1040); g.translate(520,520); g.rotate(ang);
+  for(var i=0;i<n;i++){
+    var x=WHEEL[i], k=i%ACC.length; if(i===n-1&&n>1&&k===0) k=1;
+    g.beginPath(); g.moveTo(0,0); g.arc(0,0,R,i*s,(i+1)*s); g.closePath(); g.fillStyle=x.ok?ACC[k]:'#2a2748'; g.fill();
+    if(n<200){ g.strokeStyle='#07051a'; g.lineWidth=2; g.stroke(); }
+    if(n<=150){ g.save(); g.rotate((i+.5)*s); g.fillStyle=x.ok?'#07051a':'#b9bddb'; g.font='700 '+fs+'px Outfit,sans-serif'; g.textAlign='right'; g.textBaseline='middle';
+      var q=SRC[x.src], z=q?Math.max(10,Math.min(34,R*s*.5)):0, t=Array.from(x.name); while(t.length>2&&g.measureText(t.join('')+'…').width>350-z) t.pop(); g.fillText(t.length<Array.from(x.name).length?t.join('')+'…':x.name,R-26-z*1.5,0);
+      if(q){ g.translate(R-14-z*.7,0); g.rotate(Math.PI/2); g.beginPath(); g.arc(0,0,z*.8,0,7); g.fillStyle=q[1]; g.globalAlpha=x.ok?1:.6; g.fill(); g.scale(z/24,z/24); g.translate(-12,-12); g.fillStyle=x.src==='kick'?'#071a02':'#fff'; g.fill(LOGO(x.src),'evenodd'); }
+      g.restore(); }
+  }
+  g.beginPath(); g.arc(0,0,70,0,7); g.fillStyle='#07051a'; g.fill(); g.lineWidth=6; g.strokeStyle='#ffd447'; g.stroke();
+}
+function spinWheel(idx, done, ms){
+  var s=2*Math.PI/WHEEL.length, a0=ANG%(2*Math.PI), end=-Math.PI/2-(idx+.5)*s; while(end<a0+12*Math.PI) end+=2*Math.PI;
+  var t0=Date.now(), dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:(ms||7000);
+  SPIN=true;
+  (function f(){ var e=dur?Math.min(1,(Date.now()-t0)/dur):1; ANG=a0+(end-a0)*(1-Math.pow(1-e,3)); paintWheel(ANG); if(e<1) return setTimeout(f,16); SPIN=false; done(); })();
 }
 
 function doDraw(m){
   var prize=$('dPrize').value.trim(), value=$('dValue').value;
+  if(m.chat){ prize='1 Friday pool entry'; value='0'; }
   if(!prize){ $('dErr').textContent='Type the prize first.'; return; }
   if(value===''||Number(value)<0){ $('dErr').textContent='Type the prize value.'; return; }
   $('dGo').disabled=true; $('dErr').textContent='';
   var p = { action:'draw', drawId:DRAW.id, mechanic:m.tab, mode:'weighted', round:todayKey(), excludeRoundWinners:'1', prize:prize, value:value, currency:'USD', type:$('dType').value, by:'', notes:'', clientSeed:rndHex(32) };
-  $('dReel').style.display='block'; $('dName').textContent='Drawing…'; $('dMeta').textContent='';
+  if(!m.chat) $('dReel').style.display='block'; else SPIN=true;
+  $('dName').textContent='Drawing…'; $('dMeta').textContent='';
   api(p).then(function(j){
+    SPIN=false;
     if(!j||!j.ok){ $('dReel').style.display='none'; $('dGo').disabled=false; $('dErr').textContent = j&&j.error==='empty_pool' ? 'No entries to draw from yet.' : 'The draw did not run ('+esc(j&&j.error)+'). Nothing was logged.'; return; }
-    var d=j.draw, names=(j.reel&&j.reel.length?j.reel:[d['Winner Name']]), t0=Date.now(), dur=j.repeat?0:4200;
-    (function spin(){ var e=Date.now()-t0; if(e<dur){ $('dName').textContent=names[Math.floor(Math.random()*names.length)]; setTimeout(spin, 50+e/18); return; }
-      $('dName').textContent = '🏆 '+(d['Winner Name']||'(guest)');
-      $('dMeta').innerHTML = esc(d['Winner Email'])+'<br>Wins <b>'+esc(d['Prize'])+'</b> · '+money(d['Prize Value'])+'<br>'+esc(new Date(d['Drawn At']).toLocaleString());
+    if(m.chat){
+      SEEN=j.draw['Draw ID']; landOn(m.tab,j.wheel,j.wheel?j.winnerIndex:-1,j.draw);
+      return;
+    }
+    var d=j.draw, fin=function(){
+      $('dName').textContent = '🏆 '+(d['Winner Name']||'Order');
+      $('dMeta').innerHTML = 'Wins <b>'+esc(d['Prize'])+'</b> · '+money(d['Prize Value'])+'<br>'+esc(new Date(d['Drawn At']).toLocaleString());
       renderHistory(m.tab);
-    })();
-  }).catch(function(){ $('dGo').disabled=false; $('dErr').textContent='Connection failed. Press the button again; it can never pick twice.'; });
+    };
+    if(j.repeat||!j.reel||!j.reel.length) fin(); else reelSpin(j.reel, function(l){ $('dName').innerHTML=l.map(esc).join('<br>') }, fin);
+  }).catch(function(){ SPIN=false; $('dGo').disabled=false; $('dErr').textContent='Connection failed. Press the button again; it can never pick twice.'; });
 }
 
 /* ---------- Winners log (simple) ---------- */
 function renderHistory(tab){
-  var el=$('hist'); if(!el) return;
+  var el=$('hist'); if(!el||FIVE) return; // no spoilers while the wheel is still spinning
   api(tab?{action:'winners',mechanic:tab}:{action:'winners'}).then(function(j){
     if(!$('hist')) return;
     var rows=((j&&j.ok)?j.rows:[]).filter(function(r){return r['Status']==='Valid'});
     el.innerHTML = SH(4,'Records','Winners', 'Every winner is saved automatically.')
-      + '<div class="g tw">'+(rows.length?'<table class="tbl"><tr><th style="text-align:left">Date</th>'+(tab?'':'<th>Offer</th>')+'<th>Winner</th><th>Prize</th><th>Value</th></tr>'
-        + rows.map(function(r){ return '<tr><td style="text-align:left">'+esc(new Date(r['Drawn At']).toLocaleDateString())+'</td>'+(tab?'':'<td>'+esc(r['Offer'])+'</td>')+'<td>'+esc(r['Winner Name']||'(guest)')+'<small>'+esc(r['Winner Email'])+'</small></td><td>'+esc(r['Prize'])+'</td><td>'+money(r['Prize Value'])+'</td></tr>' }).join('')+'</table>'
+      + '<div class="g tw">'+(rows.length?'<table class="tbl"><tr><th style="text-align:left">Date</th>'+(tab?'':'<th>Offer</th>')+'<th>Winner</th><th>Prize</th><th>Value</th>'+(isChat(tab)?'<th>Entered from</th>':'')+'</tr>'
+        + rows.map(function(r){ return '<tr><td style="text-align:left">'+esc(new Date(r['Drawn At']).toLocaleDateString())+'</td>'+(tab?'':'<td>'+esc(r['Offer']==='Weekly Giveaway'?'Holo Boost':r['Offer'])+'</td>')+'<td>'+esc(r['Winner Name']||'Order')+'</td><td>'+esc(shortSet(r['Prize']))+'</td><td>'+money(r['Prize Value'])+'</td>'+(isChat(tab)?'<td>'+BADGE(/^Mods/.test(r['Entry Source']==='Chat'?r['Offer']:r['Entry Source'])?'mods':/^Discord/.test(r['Entry Source'])?'discord':String(r['Winner Platform']).toLowerCase())+'</td>':'')+'</tr>' }).join('')+'</table>'
         : '<div class="empty"><b>No winners yet</b></div>')+'</div>';
   });
+}
+
+/* The coming Friday's prizes. Saved for that Friday only; every other Friday is $25 store credit. */
+var PZ=null, PDIRTY=false, PSIG='', PBUSY=false;
+function paintPrizes(msg,force){
+  var b=$('fpBox'), f=FR; if(!b||!f||!f.prizes) return;
+  if(PZ&&PZ.day!==f.day){ PDIRTY=false; }
+  if(!PDIRTY) PZ={ day:f.day, list:f.prizes.map(function(x){ return { label:x.type==='item'?x.label:'', type:x.type, amount:x.amount||25 } }) };
+  var sig=JSON.stringify([PZ,f.locked]); if(!force&&!msg&&sig===PSIG&&b.innerHTML) return; PSIG=sig;
+  var d=new Date(f.day+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  b.innerHTML='<h3 style="margin:0 0 4px;text-align:center">Prizes for '+esc(d)+'</h3><p style="margin:0 0 14px;text-align:center;color:var(--mute)">'+(f.locked?'Locked: the draw has started.':'One winner for each prize. This Friday only.')+'</p>'
+   + PZ.list.map(function(x,i){ var c=x.type==='credit'; return f.locked?'<p style="text-align:center;margin:4px 0;font-weight:700">'+esc(c?'$'+x.amount+' store credit':x.label)+'</p>'
+     :'<div class="pzr" data-i="'+i+'">'+(c?'<input data-k="amount" type="number" min="1" max="500" step="0.01" value="'+esc(x.amount)+'" aria-label="Store credit amount in dollars">':'<input data-k="label" maxlength="60" value="'+esc(x.label)+'" placeholder="Prize name" aria-label="Prize name">')
+      +'<select data-k="type" aria-label="Prize type"><option value="item"'+(c?'':' selected')+'>Item</option><option value="credit"'+(c?' selected':'')+'>Store credit ($)</option></select><button class="btn ghost" data-x="'+i+'" aria-label="Remove prize '+(i+1)+'"'+(PZ.list.length<2?' disabled':'')+'>Remove</button></div>' }).join('')
+   + (f.locked?'':'<div class="two"><button class="btn ghost" id="pAdd"'+(PZ.list.length>=20?' disabled':'')+'>Add a prize</button><button class="btn gold" id="pSave"'+(PDIRTY&&!PBUSY?'':' disabled')+'>Save prizes</button><button class="btn ghost" id="pBack">Back to $25</button></div>')
+   + '<p id="pMsg" role="status" style="text-align:center;min-height:20px;margin:10px 0 0;color:var(--gold)">'+esc(msg||(PDIRTY?'Not saved yet.':''))+'</p>';
+  if(f.locked) return;
+  [].forEach.call(b.querySelectorAll('.pzr [data-k]'),function(e){ var i=+e.closest('.pzr').getAttribute('data-i'),k=e.getAttribute('data-k');
+    e[k==='type'?'onchange':'oninput']=function(){ PZ.list[i][k]=e.value; PDIRTY=true; if(k==='type') paintPrizes('',true); else { $('pSave').disabled=false; $('pMsg').textContent='Not saved yet.'; } } });
+  [].forEach.call(b.querySelectorAll('[data-x]'),function(e){ e.onclick=function(){ PZ.list.splice(+e.getAttribute('data-x'),1); PDIRTY=true; paintPrizes('',true) } });
+  $('pAdd').onclick=function(){ PZ.list.push({ label:'Prize '+(PZ.list.length+1), type:'item', amount:25 }); PDIRTY=true; paintPrizes('',true) };
+  $('pSave').onclick=function(){ savePrizes({ list:JSON.stringify(PZ.list.map(function(x){ return x.type==='credit'?{ type:'credit', amount:Number(x.amount) }:{ type:'item', label:x.label } })) }) };
+  $('pBack').onclick=function(){ savePrizes({ reset:'1' }) };
+}
+function savePrizes(q){
+  if(PBUSY) return; PBUSY=true; $('pMsg').textContent='Saving…'; q.action='fridayprizesset'; q.friday=PZ.day;
+  api(q).then(function(j){ PBUSY=false; if(!j||!j.ok) return paintPrizes({bad_name:'Every item needs a name.',bad_amount:'Store credit must be $1 to $500.',draw_started:'The draw has started, so the prizes are locked.'}[j&&j.error]||'That did not save. Try again.',true);
+    FR.prizes=j.prizes; PDIRTY=false; paintPrizes('Saved.',true); if(FSTEP<2) paintFriday(); }).catch(function(){ PBUSY=false; paintPrizes('Connection failed. Try again.',true) });
+}
+/* One spin per prize: the wheel spins once per prize. The server has already picked; a winner's slices leave the wheel before the next spin. */
+var FIVE=false;
+function fiveList(ws){ return '<ol class="five">'+ws.map(function(w){ return '<li>'+esc(w.text)+'</li>' }).join('')+'</ol>' }
+function landFive(names,ws){
+  FIVE=true; SPIN=true; FSTEP=3; $('friBox').innerHTML=''; var out={}, k=0, seen=[]; // names stay hidden until each spin stops
+  var end=function(){ FIVE=false; SPIN=false; FSTEP=0; paintFriday(); if($('dReel')&&DRAW.tab===FPOOL) renderHistory(FPOOL); };
+  (function next(){
+    if(!$('dReel')||DRAW.tab!==FPOOL||k>=ws.length) return end();
+    var w=ws[k++], show=function(){ SPIN=true; w.slices.forEach(function(i){ out[i]=1 }); seen.push(w); if(!$('dReel')||DRAW.tab!==FPOOL) return end();
+      $('dReel').style.display='block'; $('dName').innerHTML=fiveList(seen); $('dMeta').textContent=k<ws.length?'Next: '+ws[k].prize:'All winners drawn'; setTimeout(next,1500); };
+    if(w.index<0) return show();
+    var o=shuffled(names.map(function(_,i){return i}).filter(function(i){ return !out[i] })); WHEEL=o.map(function(i){return names[i]}); showWheel(); spinWheel(o.indexOf(w.index),show,k>1?4000:7000);
+  })();
+}
+/* ---------- Friday: one big button ---------- */
+var FR=null, FSTEP=0;
+function loadFriday(){
+  api({ action:'friday' }).then(function(j){ if(!j||!j.ok) return; FR=j; if(FSTEP<2) paintFriday(); paintPrizes(); }).catch(function(){});
+}
+function paintFriday(msg){
+  var b=$('friBox'), f=FR; if(!f||!f.on||!f.show){ b.innerHTML=''; FSTEP=0; return; }
+  var q=f.openOrders===null?'Queue count unavailable':f.openOrders>0?'⚠ '+f.openOrders+' order'+(f.openOrders===1?' is':'s are')+' still open in the queue':'Queue is clear', w=f.openOrders===0?'':' warn', h;
+  if(f.drawn) h='<p style="margin:0 0 8px;font-size:18px;color:var(--gold)">🏆 Friday winner'+(f.drawn.winners.length>1?'s':'')+'</p>'+fiveList(f.drawn.winners)+(VIEW===FPOOL?'':'<div class="two"><button class="btn ghost" id="fSee">Show the wheel</button></div>');
+  else if(FSTEP===1) h='<p style="margin:0;font-size:20px;color:var(--ink)">Close the pool and draw now?</p><p class="'+w+'">'+q+'</p><div class="two"><button class="btn gold" id="fYes">Yes, draw '+(f.prizes.length>1?'the '+f.prizes.length+' winners':'the winner')+'</button><button class="btn ghost" id="fNo">Not yet</button></div>';
+  else h='<button class="btn gold" id="fGo"'+(FSTEP===2?' disabled':'')+'>'+(FSTEP===2?'Drawing…':f.resume?'Finish the Friday draw':'Last order done: draw Friday winner'+(f.prizes.length>1?'s':''))+'</button><p class="'+w+'">'+q+'</p>';
+  b.innerHTML='<div class="fri">'+h+'<p class="err" role="status">'+esc(msg||'')+'</p></div>';
+  if($('fGo')) $('fGo').onclick=function(){ FSTEP=1; paintFriday() };
+  if($('fNo')) $('fNo').onclick=function(){ FSTEP=0; paintFriday() };
+  if($('fSee')) $('fSee').onclick=function(){ openPool(); setTimeout(function(){ replay(FPOOL,f.drawn.id) },300) };
+  if($('fYes')) $('fYes').onclick=drawFriday;
+}
+function openPool(){ VIEW=FPOOL; renderNav(); renderOne(FPOOL); }
+function drawFriday(){
+  FSTEP=2; paintFriday(); openPool(); SPIN=true;
+  api({ action:'fridaydraw', clientSeed:rndHex(32) }).then(function(j){
+    SPIN=false; FSTEP=0;
+    if(!j||!j.ok){ paintFriday(j&&j.error==='empty_pool'?'No eligible entries. No draw was made.':j&&j.error==='not_friday_stream'?'This is not the Friday stream.':'The draw did not run ('+(j&&j.error||'no reply')+'). Press again; it can never pick twice.'); loadWheel(); return; }
+    SEEN=j.id; FR.drawn={ id:j.id, winners:j.winners };
+    landFive(j.wheel,j.winners); $('drawsec').scrollIntoView({behavior:'smooth'});
+  }).catch(function(){ SPIN=false; FSTEP=0; paintFriday('Connection failed. Press again; it can never pick twice.') });
+}
+
+/* ---------- Stack The Meter: rounds of 50, top pull wins ---------- */
+var MSIG='';
+function renderMeter(){
+  if(BUILT!==METER){ BUILT=METER; MSIG=''; $('body').innerHTML='<div class="sec">'+SH(1,'Rounds of 50','Stack The Meter','The most valuable pull of the round takes all 50 packs.')+'<div id="mRounds"><div class="g empty"><b>Loading…</b></div></div></div><div class="sec" id="hist"></div>'; renderHistory(METER); }
+  api({ action:'meter' }).then(function(j){
+    if(BUILT!==METER||!j||!j.ok) return; var sig=JSON.stringify(j.rounds); if(sig===MSIG) return; MSIG=sig;
+    var usd=function(v){ return v===null?'No price':money(v) }, who=function(x,o){ return esc([x.user].concat(o).filter(Boolean).join(' · ')) };
+    $('mRounds').innerHTML=j.rounds.map(function(r){
+      var t=r.top, st=r.status==='Open'?r.filled+' of '+j.size+' packs':r.status==='Full'?'Full. Waiting for '+r.ripping+' more order'+(r.ripping===1?'':'s')+' to be ripped':'Finished';
+      return '<div class="g" style="margin-bottom:18px"><h3 style="margin:0;text-align:center">Round '+esc(r.round)+' · '+st+'</h3><div class="mb" role="img" aria-label="'+esc(r.filled)+' of '+j.size+' packs"><i style="width:'+Math.min(100,r.filled/j.size*100)+'%"></i></div>'
+        +'<div class="top"><small>'+(r.status==='Closed'?'🏆 Winner':'👑 Top pull')+'</small><b>'+(t?esc(t.card)+' · '+usd(t.price):'The crown is open')+'</b>'+(t?'<span>'+who(t,t.order)+'</span>':'')+'</div>'
+        +(r.unclear?'<p style="color:var(--gold);text-align:center;font-weight:700;margin:0 0 12px">⚠ '+r.unclear+' pull'+(r.unclear===1?'':'s')+' to check before a winner'+(r.noOrder?' ('+r.noOrder+' without an order: fix in the card reader)':'')+'</p>':'')
+        +(r.status==='Full'?'<div style="text-align:center;margin-bottom:14px"><button class="btn" data-r="'+esc(r.round)+'"'+(t?'':' disabled')+'>All packs ripped: finish round '+esc(r.round)+'</button><p class="err" role="status" style="color:#ff9aa8;min-height:18px;margin:8px 0 0"></p></div>':'')
+        +'<div class="names">'+(r.people.map(function(p){ return '<span>'+who(p,p.orders)+'<i>'+p.spots+(p.over?' · over '+j.cap:'')+'</i></span>' }).join('')||'<span>No entries yet</span>')+'</div>'
+        +(r.hits.length?'<div class="tw" style="margin-top:16px"><table class="tbl"><tr><th style="text-align:left">Card</th><th>Set</th><th>Number</th><th>Language</th><th>Price</th><th>Time</th><th>Pulled for</th></tr>'+r.hits.map(function(h){ return '<tr'+(h.counts?'':' style="opacity:.5"')+'><td>'+esc(h.card)+(h.note?'<small>'+esc(h.note)+'</small>':'')+(h.ask&&r.status!=='Closed'?'<div class="act"><button class="btn" data-ask="'+esc(h.ask)+'" data-a="Yes"'+(h.price===null?' disabled':'')+'>Meter pull</button><button class="btn ghost" data-ask="'+esc(h.ask)+'" data-a="No">Not Meter</button></div>':'')+'</td><td><span class="one">'+esc(shortSet(h.set,h.language))+'</span></td><td>'+esc(h.number)+'</td><td>'+esc(h.language)+'</td><td>'+usd(h.price)+'</td><td>'+esc(new Date(h.at).toLocaleString())+'</td><td>'+who(h,h.order)+'</td></tr>' }).join('')+'</table></div>':'')+'</div>';
+    }).join('')||'<div class="g empty"><b>No round yet</b><span>Round 1 opens with the first Meter order.</span></div>';
+    [].forEach.call($('mRounds').querySelectorAll('button'),function(b){ b.onclick=function(){
+      if(b.dataset.ask){ b.disabled=true; api({ action:'meterdecide', id:b.dataset.ask, meter:b.dataset.a }).then(function(){ MSIG=''; renderMeter(); }).catch(function(){ b.disabled=false }); return; }
+      if(!b.dataset.sure){ b.dataset.sure=1; b.textContent='Tap again to crown the top pull'; return; }
+      b.disabled=true; api({ action:'meterclose', round:b.getAttribute('data-r') }).then(function(j){ if(!j||!j.ok){ b.nextSibling.textContent='Not finished: '+({pulls_to_check:'a bigger pull still needs a check',no_hits:'no pulls logged yet'}[j&&j.error]||j&&j.error||'no reply'); b.disabled=false; return; } MSIG=''; renderMeter(); renderHistory(METER); });
+    } });
+  }).catch(function(){});
+}
+
+/* ---------- Archive: past weeks ---------- */
+function renderArchive(){
+  if(BUILT==='archive') return; BUILT='archive';
+  $('body').innerHTML='<div class="sec">'+SH(1,'Past weeks','Archive','Finished weeks move here after the Friday draw is saved.')+'<div class="g"><div class="sr"><select id="aM" aria-label="Month"><option value="">Every month</option></select><select id="aG" aria-label="Giveaway"><option value="">Every giveaway</option>'+TABS.mechanics.map(function(m){ return '<option>'+esc(m.label)+'</option>' }).join('')+'</select><select id="aK" aria-label="Type"><option value="">Everything</option><option value="winners">Winners</option><option value="entries">Entries</option><option value="meterHits">Meter hits</option></select><input id="aQ" placeholder="Username, order or card" aria-label="Search"></div><p id="aN" style="color:var(--mute);margin:0 0 8px"></p><div class="tw" id="aT"></div></div></div>';
+  var tm; ['aM','aG','aK'].forEach(function(i){ $(i).onchange=findArchive }); $('aQ').oninput=function(){ clearTimeout(tm); tm=setTimeout(findArchive,400) }; findArchive();
+}
+function findArchive(){
+  api({ action:'archive', month:$('aM').value, giveaway:$('aG').value, kind:$('aK').value, q:$('aQ').value }).then(function(j){
+    if(!$('aT')) return; if(!j||!j.ok){ $('aN').textContent='Could not load the archive.'; return; }
+    if($('aM').options.length===1) j.months.forEach(function(m){ $('aM').add(new Option(new Date(m+'-15').toLocaleDateString(undefined,{month:'long',year:'numeric'}),m)) });
+    $('aN').textContent=j.total?j.total+' found'+(j.total>j.rows.length?', newest '+j.rows.length+' shown':''):'Nothing here yet.';
+    $('aT').innerHTML=j.rows.length?'<table class="tbl"><tr><th style="text-align:left">Who</th><th>Giveaway</th><th>What</th><th>Entries / value</th><th>Week</th><th>Date</th></tr>'+j.rows.map(function(r){ return '<tr><td>'+esc([r.name,r.order].filter(Boolean).join(' · ')||'Order')+'</td><td>'+esc(r.giveaway)+'<small>'+({entries:'Entry',winners:'Winner',meterHits:'Hit'}[r.kind])+(r.source?' · '+esc(r.source):'')+'</small></td><td>'+esc(r.kind==='meterHits'?String(r.detail).split(' · ').map(function(x){ return shortSet(x) }).join(' · '):shortSet(r.detail))+'</td><td>'+(r.kind==='entries'?esc(r.amount):money(r.amount))+'</td><td>'+esc(r.week)+'</td><td>'+esc(new Date(r.date).toLocaleDateString())+'</td></tr>' }).join('')+'</table>':'';
+  }).catch(function(){ if($('aN')) $('aN').textContent='Connection lost.' });
 }
 
 if(KEY){ testKeyThenStart(); } else { showGate(); }
