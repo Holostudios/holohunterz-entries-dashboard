@@ -193,7 +193,7 @@ function renderNav(){
 }
 
 var BUILT = null;
-var METER = 'Stack The Meter', FPOOL = 'Friday Pool';
+var METER = 'Stack The Meter', FPOOL = 'Friday Pool', BOOST = 'Weekly Giveaway'; // BOOST shows total entries, order #, username, date, entries and no money (Shay, Jan 1 2027)
 var WHO = {
   'Friday Pool': 'One slice per win this week. One winner for each prize.',
   'Likes Giveaway': 'Free, everyone can enter. No account yet? The win waits, and counts on Friday once they connect.',
@@ -218,11 +218,10 @@ var SRC = {
 function BADGE(k, plain){ var x=SRC[k]; return x?'<i class="src '+k+'" style="--b:'+x[1]+';font-style:normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="'+x[2]+'"/></svg>'+(plain||x[0])+'</i>':'' }
 function renderAll(j){
   var tiles = TILE('#38e8ff', j.grandTotalEntries||0, 'Total entries', 'All offers combined')
-        + TILE('#ffd447', money(j.grandTotalRevenue), 'Revenue', 'All offers combined')
         + TILE('#5dffc4', j.mechanics.reduce(function(a,m){return a+m.entrants},0), 'Entrants', 'Summed per offer');
   var cards = j.mechanics.map(function(m,i){
         return '<div class="oc" style="--a:'+ACC[i%ACC.length]+'" data-v="'+esc(m.tab)+'"><span class="kick">'+esc(m.label)+'</span><h3>'+esc(m.label)+'</h3>'
-          + '<div class="row3"><div><b>'+((m.now||{}).entries||0)+'</b><span>Entries now</span></div><div><b>'+money(m.totalRevenue)+'</b><span>Revenue</span></div><div><b>'+((m.now||{}).people||0)+'</b><span>People now</span></div></div></div>';
+          + '<div class="row3"><div><b>'+((m.now||{}).entries||0)+'</b><span>Entries now</span></div><div><b>'+((m.now||{}).people||0)+'</b><span>People now</span></div></div></div>';
       }).join('');
   if(BUILT !== 'all'){
     BUILT = 'all';
@@ -243,30 +242,29 @@ function renderOne(tab){
   if(BUILT !== tab){
     BUILT = tab;
     $('body').innerHTML = '<div class="tiles" id="tiles"></div>'
-      + (m.chat?'':'<div class="sec">' + SH(1,'Live','Who is in now','Everyone in the next draw, with their entries.') + '<div class="names big" id="inow"><span>Loading…</span></div></div>')
+      + (m.chat||tab===BOOST?'':'<div class="sec">' + SH(1,'Live','Who is in now','Everyone in the next draw, with their entries.') + '<div class="names big" id="inow"><span>Loading…</span></div></div>')
       + '<div class="sec">' + SH(2,'Order-level detail','Entry list', 'Newest first, up to 500 rows.') + '<div class="g tw" id="elist"><div class="empty"><b>Loading…</b></div></div></div>'
       + '<div class="sec" id="drawsec"></div><div class="sec" id="hist"></div>';
     buildDraw(m); renderHistory(tab);
   }
-  $('tiles').innerHTML = TILE('#38e8ff', (m.now||{}).entries||0, 'Entries now', m.chat?'On the list now':'In the next draw')
-    + TILE('#ffd447', money(m.totalRevenue), 'Revenue', m.label)
+  $('tiles').innerHTML = tab===BOOST ? TILE('#38e8ff', m.totalEntries||0, 'Total entries', m.label) : TILE('#38e8ff', (m.now||{}).entries||0, 'Entries now', m.chat?'On the list now':'In the next draw')
     + TILE('#5dffc4', (m.now||{}).people||0, 'People now', m.chat?'On the list now':'In the next draw');
-  if(!m.chat) showIn(m);
+  if(!m.chat && tab!==BOOST) showIn(m);
   if(isChat(tab)) loadWheel();
   api({ action: 'entries', mechanic: tab }).then(function(j){
     if(!$('elist')) return;
     if(!j || !j.ok){ $('elist').innerHTML = '<div class="empty"><b>Could not load</b></div>'; return; }
     if(!j.rows.length){ $('elist').innerHTML = '<div class="empty"><b>No entries yet</b><span>'+esc(HOW[tab]||'They will appear the moment an order comes in.')+'</span></div>'; return; }
+    if(tab===BOOST){ $('elist').innerHTML = '<table class="tbl"><tr><th style="text-align:left">Order #</th><th>Username</th><th>Date</th><th>Entries</th></tr>'+j.rows.map(function(r){ return '<tr><td>'+esc(r.orderNumber)+'</td><td>'+esc(r.name||'–')+'</td><td>'+esc(new Date(r.date).toLocaleString())+'</td><td>'+esc(r.entries)+'</td></tr>' }).join('')+'</table>'; return; }
     var rows = j.rows.map(function(r){
       return '<tr><td>'+esc(r.name||r.orderNumber||'Order')+'</td>'
         + '<td>'+esc(new Date(r.date).toLocaleString())+'</td>'
         + '<td>'+esc(r.orderNumber)+'</td>'
         + '<td><span class="one">'+esc(shortSet(r.product,/\b(OP|EB|PRB|ST)-?\d\d\b/.test(r.product)?r.language:''))+'</span><small>'+esc(r.variant||'')+' '+esc(r.language||'')+'</small></td>'
         + '<td>'+esc(r.qty)+'</td>'
-        + '<td>'+money(r.revenue)+'</td>'
         + '<td>'+esc(r.entries)+(/efunded/.test(r.note||'')?'<small>'+esc(r.note)+'</small>':'')+'</td></tr>';
     }).join('');
-    $('elist').innerHTML = '<table class="tbl"><tr><th style="text-align:left">Username</th><th>Date</th><th>Order #</th><th>Product</th><th>Qty</th><th>Revenue</th><th>Entries</th></tr>'+rows+'</table>';
+    $('elist').innerHTML = '<table class="tbl"><tr><th style="text-align:left">Username</th><th>Date</th><th>Order #</th><th>Product</th><th>Qty</th><th>Entries</th></tr>'+rows+'</table>';
   });
 }
 
@@ -289,7 +287,7 @@ function renderFriday(force){
     var sig = JSON.stringify([j.picks,j.winners]); if(sig === ROLL && !force) return; ROLL = sig;
     var wait = j.winners.filter(function(w){ return w.payout!=='Paid' && w.payout!=='Sent' && w.payout!=='Entered' });
     $('tiles').innerHTML = TILE('#ffd447', j.winners.filter(function(w){return w.thisWeek}).length, 'Winners', 'This week')
-      + TILE('#38e8ff', j.picks.filter(function(p){return p.eligible}).length, 'Names entered', 'This week') + TILE('#ff9a4d', wait.length, 'To pay', money(wait.reduce(function(a,w){return a+w.value},0)));
+      + TILE('#38e8ff', j.picks.filter(function(p){return p.eligible}).length, 'Names entered', 'This week') + TILE('#ff9a4d', wait.length, 'To pay', 'Winners waiting');
     var html = '';
     j.giveaways.forEach(function(gv,i){
       var ws = j.winners.filter(function(w){ return w.giveaway===gv }); if(!ws.length) return;
