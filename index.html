@@ -126,6 +126,8 @@ function money(n){return '$'+Number(n||0).toLocaleString(undefined,{minimumFract
 function TILE(a,v,l,s){return '<div class="t" style="--a:'+a+'"><div class="v">'+esc(v)+'</div><div class="l">'+esc(l)+'</div><div class="s">'+esc(s)+'</div></div>'}
 function SH(n,label,title,sub){return '<div class="sh"><div class="no"><b>'+(n<10?'0':'')+n+'</b><u></u>'+esc(label)+'</div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'}
 
+// Opened from the home link: the key comes along once (after the #, never sent to the web host), is saved on this PC and wiped from the address bar.
+(function(){ var m = /^#k=([A-Za-z0-9_-]{8,})$/.exec(location.hash); if(m){ try{ localStorage.setItem('hh_entries_key', m[1]); }catch(e){} history.replaceState(null, '', location.pathname); } })();
 var KEY = localStorage.getItem('hh_entries_key') || '';
 var VIEW = 'all';
 var TABS = null;
