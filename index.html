@@ -427,7 +427,7 @@ function spinWheel(idx, done, ms){
    tiles over and over, then knocks them out in a fresh random order (browser crypto) until the picked entry is the only one left. Click = skip. */
 function stage(title, tickets, winner, note, quick, done){
   var el=document.createElement('div'), N=tickets.length, over=false, shuffles=0; el.className='stg'; el.innerHTML='<h2></h2><div class="sub"></div><div class="grd"></div>'; document.body.appendChild(el);
-  var sub=el.querySelector('.sub'), grd=el.querySelector('.grd'), short=function(n){ n=String(n).split(' · ')[0]; return n==='#6578'?'@CalebLaneJones':n }, left=shuffled(tickets.map(function(n,i){ return { n:n, c:ACC[i%ACC.length] } })), T=[];
+  var sub=el.querySelector('.sub'), grd=el.querySelector('.grd'), short=function(n){ return String(n).split(' · ')[0] }, left=shuffled(tickets.map(function(n,i){ return { n:n, c:ACC[i%ACC.length] } })), T=[];
   el.querySelector('h2').textContent=title;
   var wins=left.filter(function(x){ return x.n===winner }), keep=wins.length?wins[rnd(wins.length)]:null; if(!keep){ keep={ n:winner, c:ACC[0] }; left.push(keep); N++; }
   function lay(){ var n=left.length, W=grd.clientWidth||1200, H=grd.clientHeight||700, best=1, bs=0; for(var c=1;c<=n;c++){ var z=Math.min(W/c/4.2,H/Math.ceil(n/c)); if(z>bs){ bs=z; best=c; } }
