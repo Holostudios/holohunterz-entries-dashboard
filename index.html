@@ -72,6 +72,11 @@ input{background:#0a0820;color:var(--ink);border:1px solid rgba(255,255,255,.2);
 .btn[disabled]{opacity:.45;pointer-events:none}
 .reel{margin:18px auto 0;max-width:640px;text-align:center;border-radius:22px;padding:26px 16px;border:1.5px solid rgba(255,212,71,.5);background:radial-gradient(400px 160px at 50% 0,rgba(255,212,71,.18),transparent),var(--pan);display:none}
 .reel .nm{font:clamp(26px,5vw,46px)/1.1 'Mochiy Pop P One',Outfit;color:var(--gold);text-shadow:0 0 26px rgba(255,212,71,.5);min-height:1.2em;word-break:break-word}
+.stg{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;padding:18px 22px;background:radial-gradient(900px 500px at 50% 0,#2a1262,#07051a 70%);overflow:hidden}
+.stg h2{font:clamp(24px,3.4vw,46px)/1.1 'Mochiy Pop P One',Outfit;color:var(--gold);margin:0;text-align:center}.stg .sub{font:700 clamp(15px,1.5vw,21px) Outfit;color:var(--ink);margin:8px 0 14px;text-align:center;min-height:1.3em}
+.stg .grd{flex:1;width:100%;min-height:0;display:grid;gap:6px}.stg .t{display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:800;color:#07051a;overflow:hidden;white-space:nowrap;padding:0 6px;min-width:0}
+.stg .t.hit{outline:4px solid #fff;transform:scale(1.06);z-index:2}.stg .t.x{background:#17133a!important;color:#4d4880}
+.stg .win{margin:auto;text-align:center;animation:stgw .5s ease-out}.stg .win b{display:block;font:clamp(40px,8vw,120px)/1.05 'Mochiy Pop P One',Outfit;color:var(--gold);text-shadow:0 0 50px rgba(255,212,71,.7);overflow-wrap:anywhere}.stg .win span{display:block;font:700 clamp(18px,2.4vw,34px) Outfit;color:var(--ink);margin-top:14px}@keyframes stgw{from{transform:scale(.5);opacity:0}}
 .reel .meta{color:var(--mute);font-size:14px;margin-top:10px;line-height:1.6}
 .reel .proof{white-space:pre-wrap;font:500 10.5px 'JetBrains Mono';color:var(--dim);word-break:break-all;margin-top:12px;text-align:left}
 .wh{position:relative;width:min(100%,520px);margin:22px auto 0}.wh canvas{display:block;width:100%;height:auto}.wh:before{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);border:15px solid transparent;border-top:26px solid var(--gold);z-index:2;filter:drop-shadow(0 0 8px rgba(255,212,71,.7))}
@@ -418,8 +423,34 @@ function spinWheel(idx, done, ms){
   (function f(){ var e=dur?Math.min(1,(Date.now()-t0)/dur):1; ANG=a0+(end-a0)*(1-Math.pow(1-e,3)); paintWheel(ANG); if(e<1) return setTimeout(f,16); SPIN=false; done(); })();
 }
 
+/* The shuffle show (Shay, Jan 2 2027). One tile per entry, every entry on screen. The server has already picked with secure random numbers; this shuffles all
+   tiles over and over, then knocks them out in a fresh random order (browser crypto) until the picked entry is the only one left. Click = skip. */
+function stage(title, tickets, winner, note, quick, done){
+  var el=document.createElement('div'), N=tickets.length, over=false, shuffles=0; el.className='stg'; el.innerHTML='<h2></h2><div class="sub"></div><div class="grd"></div>'; document.body.appendChild(el);
+  var sub=el.querySelector('.sub'), grd=el.querySelector('.grd'), short=function(n){ n=String(n).split(' · ')[0]; return n==='#6578'?'@CalebLaneJones':n }, left=shuffled(tickets.map(function(n,i){ return { n:n, c:ACC[i%ACC.length] } })), T=[];
+  el.querySelector('h2').textContent=title;
+  var wins=left.filter(function(x){ return x.n===winner }), keep=wins.length?wins[rnd(wins.length)]:null; if(!keep){ keep={ n:winner, c:ACC[0] }; left.push(keep); N++; }
+  function lay(){ var n=left.length, W=grd.clientWidth||1200, H=grd.clientHeight||700, best=1, bs=0; for(var c=1;c<=n;c++){ var z=Math.min(W/c/4.2,H/Math.ceil(n/c)); if(z>bs){ bs=z; best=c; } }
+    grd.style.gridTemplateColumns='repeat('+best+',minmax(0,1fr))'; grd.innerHTML=''; var w=W/best-18; T=left.map(function(){ var d=document.createElement('div'); d.className='t'; grd.appendChild(d); return d }); T.w=w; T.h=H/Math.ceil(n/best); put(); }
+  function put(){ left.forEach(function(x,i){ var d=T[i], t=short(x.n); x.d=d; d.className='t'; d.textContent=t; d.style.background=x.c; d.style.fontSize=Math.max(9,Math.min(64,T.h*.42,T.w/(t.length*.6)))+'px'; }); }
+  function mix(){ left=shuffled(left); shuffles++; put(); T[rnd(T.length)].classList.add('hit'); }
+  function finish(){ if(over) return; over=true; grd.remove(); sub.textContent=N+(N===1?' entry':' entries')+' · shuffled '+shuffles+' times'; var w=document.createElement('div'); w.className='win'; w.innerHTML='🏆<b></b><span></span>'; w.querySelector('b').textContent=short(winner); w.querySelector('span').textContent=note; el.appendChild(w);
+    setTimeout(function(){ el.remove(); done(); }, quick?3200:6000); }
+  el.onclick=finish; lay();
+  var t0=Date.now(), mixFor=quick?2600:6000;
+  (function a(){ if(over) return; var e=(Date.now()-t0)/mixFor; if(e>=1) return knock(); mix(); sub.textContent='Shuffling all '+N+' entries · '+shuffles+' shuffles'; setTimeout(a, 70+190*e*e*e); })();
+  function knock(){ if(over) return; var goal=left.length>40?24:left.length>12?8:left.length>5?4:1, out=shuffled(left.filter(function(x){ return x!==keep })).slice(0,left.length-goal), i=0, total=left.length;
+    (function k(){ if(over) return;
+      if(i<out.length){ var b=Math.max(1,Math.round((out.length-i)/18)); while(b--&&i<out.length) out[i++].d.classList.add('x'); sub.textContent=(total-i)+(total-i===1?' entry':' entries')+' left of '+N; return setTimeout(k, goal===1?(quick?420:800):goal===4?(quick?200:380):quick?70:110); }
+      left=left.filter(function(x){ return out.indexOf(x)<0 }); if(left.length<2) return setTimeout(finish,quick?500:1000);
+      setTimeout(function(){ if(over) return; lay(); var c=0; (function m(){ if(over) return; if(c++>=(quick?6:12)) return knock(); mix(); sub.textContent='Reshuffling the last '+left.length+' · '+shuffles+' shuffles'; setTimeout(m,110); })(); },quick?350:700);
+    })(); }
+}
+function ticketsOf(pool, reel){ var t=[]; if(pool&&pool.ok&&pool.people) pool.people.forEach(function(x){ for(var i=0;i<Math.min(400,x.tickets);i++) t.push(x.name) }); return t.length&&t.length<=1500?t:(reel||[]).slice() }
+
 function doDraw(m){
   var prize=$('dPrize').value.trim(), value=$('dValue').value;
+  if(!m.chat){ if(!prize) prize=m.label+' winner'; if(value==='') value='0'; } // both boxes are optional
   if(m.chat){ prize='1 Friday pool entry'; value='0'; }
   if(!prize){ $('dErr').textContent='Type the prize first.'; return; }
   if(value===''||Number(value)<0){ $('dErr').textContent='Type the prize value.'; return; }
@@ -427,9 +458,9 @@ function doDraw(m){
   var p = { action:'draw', drawId:DRAW.id, mechanic:m.tab, mode:'weighted', round:todayKey(), excludeRoundWinners:'1', prize:prize, value:value, currency:'USD', type:$('dType').value, by:'', notes:'', clientSeed:rndHex(32) };
   if(!m.chat) $('dReel').style.display='block'; else SPIN=true;
   $('dName').textContent='Drawing…'; $('dMeta').textContent='';
-  api(p).then(function(j){
+  var POOLNOW=null; (m.chat?Promise.resolve():api({ action:'pool', mechanic:m.tab, mode:'weighted', round:p.round, excludeRoundWinners:'1' }).then(function(q){ POOLNOW=q }).catch(function(){})).then(function(){ return api(p) }).then(function(j){
     SPIN=false;
-    if(!j||!j.ok){ $('dReel').style.display='none'; $('dGo').disabled=false; $('dErr').textContent = j&&j.error==='empty_pool' ? 'No entries to draw from yet.' : 'The draw did not run ('+esc(j&&j.error)+'). Nothing was logged.'; return; }
+    if(!j||!j.ok){ $('dReel').style.display='none'; $('dGo').disabled=false; $('dErr').textContent = j&&j.error==='empty_pool' ? (m.tab==='Likes Giveaway'?'The like winners are already in the Friday draw. Use the gold button at the top to draw them.':'No entries to draw from yet.') : 'The draw did not run ('+esc(j&&j.error)+'). Nothing was logged.'; return; }
     if(m.chat){
       SEEN=j.draw['Draw ID']; landOn(m.tab,j.wheel,j.wheel?j.winnerIndex:-1,j.draw);
       return;
@@ -439,7 +470,7 @@ function doDraw(m){
       $('dMeta').innerHTML = 'Wins <b>'+esc(d['Prize'])+'</b> · '+money(d['Prize Value'])+'<br>'+esc(new Date(d['Drawn At']).toLocaleString());
       renderHistory(m.tab);
     };
-    if(j.repeat||!j.reel||!j.reel.length) fin(); else reelSpin(j.reel, function(l){ $('dName').innerHTML=l.map(esc).join('<br>') }, fin);
+    if(j.repeat||!j.reel||!j.reel.length) fin(); else { var tk=ticketsOf(POOLNOW,j.reel), wn=d['Winner Name']||'Order'; stage(m.label+' draw', tk, tk.indexOf(wn)>=0?wn:(tk.filter(function(x){ return x.split(' · ')[0]===String(wn).split(' · ')[0] })[0]||wn), 'Wins '+d['Prize'], false, fin); }
   }).catch(function(){ SPIN=false; $('dGo').disabled=false; $('dErr').textContent='Connection failed. Press the button again; it can never pick twice.'; });
 }
 
@@ -494,7 +525,7 @@ function landFive(names,ws){
     var w=ws[k++], show=function(){ SPIN=true; w.slices.forEach(function(i){ out[i]=1 }); seen.push(w); if(!$('dReel')||DRAW.tab!==FPOOL) return end();
       $('dReel').style.display='block'; $('dName').innerHTML=fiveList(seen); $('dMeta').textContent=k<ws.length?'Next: '+ws[k].prize:'All winners drawn'; setTimeout(next,1500); };
     if(w.index<0) return show();
-    var o=shuffled(names.map(function(_,i){return i}).filter(function(i){ return !out[i] })); WHEEL=o.map(function(i){return names[i]}); showWheel(); spinWheel(o.indexOf(w.index),show,k>1?4000:7000);
+    var o=shuffled(names.map(function(_,i){return i}).filter(function(i){ return !out[i] })); WHEEL=o.map(function(i){return names[i]}); showWheel(); var tk=o.filter(function(i){ return names[i].ok }).map(function(i){ return names[i].name }); stage('Prize '+k+' of '+ws.length+': '+w.prize, tk, names[w.index].name, 'Wins '+w.prize, k>1, show);
   })();
 }
 /* ---------- Friday: one big button ---------- */
